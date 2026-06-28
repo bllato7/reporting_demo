@@ -1,0 +1,37 @@
+﻿LocalAccountKey,CompanyKey,LocalAccountCode,LocalAccountName,GroupAccountKey
+1,1,101,Rachunek bankowy,1000
+2,1,201,Naleznosci od odbiorcow,1100
+3,1,330,Towary i produkty,1200
+4,1,010,Srodki trwale,1500
+5,1,202,Zobowiazania wobec dostawcow,2000
+6,1,221,VAT nalezny,2100
+7,1,134,Kredyty bankowe,2300
+8,1,801,Kapital podstawowy,3000
+9,1,820,Wynik lat ubieglych,3100
+10,1,701,Przychody ze sprzedazy,4000
+11,1,709,Rabaty sprzedazowe,4100
+12,1,731,Koszt wlasny sprzedazy,5000
+13,1,550,Koszty sprzedazy,5100
+14,1,551,Koszty zarzadu,5200
+15,1,501,Koszty wydzialowe,5300
+16,1,400,Amortyzacja,5400
+17,1,751,Odsetki,5500
+18,1,870,Podatek dochodowy,5600
+19,2,1200,Bank,1000
+20,2,1400,Forderungen aus Lieferungen,1100
+21,2,3980,Bestand Waren,1200
+22,2,0700,Sachanlagen,1500
+23,2,1600,Verbindlichkeiten LuL,2000
+24,2,1776,Umsatzsteuer,2100
+25,2,3150,Darlehen,2300
+26,2,0800,Gezeichnetes Kapital,3000
+27,2,0860,Gewinnvortrag,3100
+28,2,8400,Umsatzerloese,4000
+29,2,8736,Erlösschmälerungen,4100
+30,2,5200,Wareneinsatz,5000
+31,2,4600,Vertriebskosten,5100
+32,2,4900,Verwaltungskosten,5200
+33,2,4800,Fertigungsgemeinkosten,5300
+34,2,4830,Abschreibungen,5400
+35,2,2100,Zinsaufwand,5500
+36,2,2200,Steuern,5600

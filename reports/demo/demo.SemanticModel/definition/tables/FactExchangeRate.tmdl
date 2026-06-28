@@ -1,0 +1,39 @@
+table FactExchangeRate
+
+	column ExchangeRateKey
+		dataType: decimal
+		isNullable: false
+		sourceColumn: ExchangeRateKey
+
+	column MonthStartDateKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: MonthStartDateKey
+
+	column FromCurrencyCode
+		dataType: string
+		sourceColumn: FromCurrencyCode
+
+	column ToCurrencyCode
+		dataType: string
+		sourceColumn: ToCurrencyCode
+
+	column AverageRate
+		dataType: decimal
+		isNullable: false
+		sourceColumn: AverageRate
+
+	column ClosingRate
+		dataType: decimal
+		isNullable: false
+		sourceColumn: ClosingRate
+
+	partition FactExchangeRate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="FactExchangeRate"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"ExchangeRateKey", type number}, {"MonthStartDateKey", Int64.Type}, {"FromCurrencyCode", type text}, {"ToCurrencyCode", type text}, {"AverageRate", type number}, {"ClosingRate", type number}})
+				in
+				    ChangedType

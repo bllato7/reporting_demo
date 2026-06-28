@@ -1,0 +1,4 @@
+﻿PlantKey,PlantCode,PlantName,City,CountryKey,CompanyKey
+1,POZ,Poznan,Poznan,1,1
+2,GDN,Gdansk,Gdansk,1,1
+3,DRS,Dresden,Dresden,2,2

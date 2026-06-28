@@ -1,0 +1,29 @@
+table DimCountry
+
+	column CountryKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CountryKey
+
+	column CountryCode
+		dataType: string
+		sourceColumn: CountryCode
+
+	column CountryName
+		dataType: string
+		sourceColumn: CountryName
+
+	column TranslationKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: TranslationKey
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimCountry"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"CountryKey", Int64.Type}, {"CountryCode", type text}, {"CountryName", type text}, {"TranslationKey", Int64.Type}})
+				in
+				    ChangedType

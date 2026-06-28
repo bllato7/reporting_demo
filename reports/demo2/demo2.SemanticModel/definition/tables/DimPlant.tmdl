@@ -1,0 +1,63 @@
+table DimPlant
+	lineageTag: c303a6c3-ae4c-4db5-9b7f-caf6bd05fa11
+
+	column PlantKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 876cf52f-a50e-4a95-8ab3-d467b55845b8
+		summarizeBy: count
+		sourceColumn: PlantKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantCode
+		dataType: string
+		lineageTag: 75e5fa44-4ca9-49c1-967a-8688b1b7db54
+		summarizeBy: none
+		sourceColumn: PlantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantName
+		dataType: string
+		lineageTag: 0d760106-1c0f-429d-a390-85201376acdb
+		summarizeBy: none
+		sourceColumn: PlantName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e551fdf9-d698-4564-b697-70e67282f7bf
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 75c9c829-4b7f-4936-ad0f-b780226b8a36
+		summarizeBy: count
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c94206f-9ea0-4451-9ec4-532002db9ab1
+		summarizeBy: none
+		sourceColumn: CompanyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPlant = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimPlant = Source{[Schema="dbo",Item="DimPlant"]}[Data]
+				in
+				    dbo_DimPlant
+

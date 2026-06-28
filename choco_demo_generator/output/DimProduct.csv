@@ -1,0 +1,21 @@
+﻿ProductKey,ProductSKU,ProductName,ProductCategoryKey,StandardCost,ListPrice
+1,CHO-01-001,Classic Milk Bar,1,8.29,14.95
+2,CHO-01-002,Dark 70% Bar,1,3.34,7.32
+3,CHO-01-003,Hazelnut Crunch Bar,1,3.99,8.85
+4,CHO-01-004,Caramel Sea Salt Bar,1,3.91,8.36
+5,CHO-02-005,Velvet Praline Box,2,7.01,11.61
+6,CHO-02-006,Cherry Liqueur Pralines,2,5.85,10.22
+7,CHO-02-007,Assorted Truffles,2,6.29,12.05
+8,CHO-02-008,Nougat Pralines,2,8.04,13.2
+9,CHO-03-009,Baking Cocoa 200g,3,9.48,16.81
+10,CHO-03-010,Drinking Cocoa Mix,3,3.44,5.72
+11,CHO-03-011,Organic Cocoa Powder,3,6.86,13.99
+12,CHO-03-012,Professional Cocoa 1kg,3,4.28,7.1
+13,CHO-04-013,Easter Egg Collection,4,7.53,15.42
+14,CHO-04-014,Christmas Stars,4,9.73,17.48
+15,CHO-04-015,Valentine Hearts,4,2.24,4.51
+16,CHO-04-016,Winter Spice Bar,4,2.94,5.99
+17,CHO-05-017,Single Origin Ecuador,5,29.01,53.81
+18,CHO-05-018,Gold Label Pralines,5,14.91,32.64
+19,CHO-05-019,Artisan Dark Selection,5,15.93,28.26
+20,CHO-05-020,Luxury Gift Hamper,5,26.2,51.93

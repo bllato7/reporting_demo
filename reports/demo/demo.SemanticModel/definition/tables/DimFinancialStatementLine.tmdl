@@ -1,0 +1,34 @@
+table DimFinancialStatementLine
+
+	column FinancialStatementLineKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: FinancialStatementLineKey
+
+	column StatementName
+		dataType: string
+		sourceColumn: StatementName
+
+	column LineName
+		dataType: string
+		sourceColumn: LineName
+
+	column SortOrder
+		dataType: int64
+		isNullable: false
+		sourceColumn: SortOrder
+
+	column TranslationKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: TranslationKey
+
+	partition DimFinancialStatementLine = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimFinancialStatementLine"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"FinancialStatementLineKey", Int64.Type}, {"StatementName", type text}, {"LineName", type text}, {"SortOrder", Int64.Type}, {"TranslationKey", Int64.Type}})
+				in
+				    ChangedType

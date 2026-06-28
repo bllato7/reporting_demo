@@ -1,0 +1,45 @@
+table DimCountry
+	lineageTag: de607bad-9ae3-4d2c-86cc-61b99f33eb50
+
+	column CountryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a500bee5-101b-4d53-8fa8-0108c3a09ebc
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: 4d25715c-5cd7-4283-b799-d0c8c7dfdfec
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 8126199f-20b3-443b-a041-2e56a3e19951
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TranslationKey
+		dataType: string
+		lineageTag: e85f9205-109f-40d7-9649-df68e3b7f871
+		summarizeBy: none
+		sourceColumn: TranslationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimCountry = Source{[Schema="dbo",Item="DimCountry"]}[Data]
+				in
+				    dbo_DimCountry
+

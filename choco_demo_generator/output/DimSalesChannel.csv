@@ -1,0 +1,5 @@
+﻿SalesChannelKey,SalesChannelCode,SalesChannelName,TranslationKey
+1,RETAIL,Retail chains,CHANNEL_RETAIL
+2,WHOLESALE,Wholesale distributors,CHANNEL_WHOLESALE
+3,ONLINE,Online customers,CHANNEL_ONLINE
+4,B2B,B2B customers,CHANNEL_B2B

@@ -1,0 +1,66 @@
+table DimProduct
+	lineageTag: 05cb75f5-3729-4137-8263-53607bcea1a7
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fe37518-73eb-4a93-93cc-963f045bc5ab
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSKU
+		dataType: string
+		lineageTag: 8973b1e6-2d4f-41bf-8bbf-3e8adc3ebb00
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: db34441f-ab1c-4d42-8c43-f63edbe1ff5f
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 724a38ad-3106-4044-983f-b6bce7ab67a4
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: double
+		lineageTag: f0711fad-1932-46f5-be60-2f31e598858a
+		summarizeBy: sum
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ListPrice
+		dataType: double
+		lineageTag: 9a283445-75b0-4695-94e1-4af8a2ee8ac9
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimProduct = Source{[Schema="dbo",Item="DimProduct"]}[Data]
+				in
+				    dbo_DimProduct
+

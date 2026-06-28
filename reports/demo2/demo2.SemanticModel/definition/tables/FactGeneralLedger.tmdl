@@ -1,0 +1,209 @@
+table FactGeneralLedger
+	lineageTag: 869a298a-566f-4578-a5ec-0741d0b6990c
+
+	column GLTransactionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: affdde09-2c60-4dc5-9c0d-f786f9743eab
+		summarizeBy: count
+		sourceColumn: GLTransactionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountingDocumentNumber
+		dataType: string
+		lineageTag: ff44fb40-9fb4-4da8-aabb-c74cd4191a70
+		summarizeBy: none
+		sourceColumn: AccountingDocumentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 340578e4-ca83-4481-8559-4f26463325bf
+		summarizeBy: sum
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a74a8be4-96f5-4aa9-b1ef-de961fd69635
+		summarizeBy: none
+		sourceColumn: PostingDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 411a54d2-17a2-4371-a72d-e9d8826b3198
+		summarizeBy: count
+		sourceColumn: DocumentDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f40b84e-d9d5-41e4-9c0d-3bcd17f15d25
+		summarizeBy: none
+		sourceColumn: CompanyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 40f1198b-5fdb-4b8c-92a5-76ba7a56230d
+		summarizeBy: count
+		sourceColumn: PlantKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2879aad3-3092-4a63-b100-50542a18e3e2
+		summarizeBy: count
+		sourceColumn: LocalAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b8f63b57-da1e-4a93-935b-8e0a32e41f9d
+		summarizeBy: none
+		sourceColumn: GroupAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenterKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 819a1cd2-a57b-4a57-a51e-648db70388e2
+		summarizeBy: count
+		sourceColumn: CostCenterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cc8b81b6-2c79-4b89-af6b-0651a4589733
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: string
+		lineageTag: c11bb77f-15eb-4789-80cf-296c91ee581c
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e6fbcd13-5b50-47e0-9a42-13a9a12fe012
+		summarizeBy: count
+		sourceColumn: ScenarioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalCurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c2e96fb-3b7c-4099-8ec2-87c555e5b621
+		summarizeBy: count
+		sourceColumn: LocalCurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupCurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8462967b-6dde-4a59-a743-d7b4ce8d5c35
+		summarizeBy: count
+		sourceColumn: GroupCurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DebitAmountLocal
+		dataType: double
+		lineageTag: 427e6fe1-efbf-4710-b92a-018b2a5ec745
+		summarizeBy: sum
+		sourceColumn: DebitAmountLocal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CreditAmountLocal
+		dataType: double
+		lineageTag: 1a27f47d-eddd-4f9b-a62a-a12d37c31464
+		summarizeBy: sum
+		sourceColumn: CreditAmountLocal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AmountLocal
+		dataType: double
+		lineageTag: 2784575e-9ced-482e-9796-b3ea4246bcab
+		summarizeBy: sum
+		sourceColumn: AmountLocal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AmountGroup
+		dataType: double
+		lineageTag: c4377957-dc83-4e05-893c-e8ddfa03393f
+		summarizeBy: sum
+		sourceColumn: AmountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SourceDocumentType
+		dataType: string
+		lineageTag: 01429a7a-e3cf-4a67-8ba9-d4ed20ad8632
+		summarizeBy: none
+		sourceColumn: SourceDocumentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceDocumentNumber
+		dataType: string
+		lineageTag: 97695b32-c879-480a-89ee-d23b7669ce41
+		summarizeBy: none
+		sourceColumn: SourceDocumentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 9195f4e0-f341-4703-8994-f64947b330ea
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactGeneralLedger = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_FactGeneralLedger = Source{[Schema="dbo",Item="FactGeneralLedger"]}[Data]
+				in
+				    dbo_FactGeneralLedger
+

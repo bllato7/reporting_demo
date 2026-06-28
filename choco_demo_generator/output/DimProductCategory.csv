@@ -1,0 +1,6 @@
+﻿ProductCategoryKey,ProductCategoryCode,ProductCategoryName,TranslationKey
+1,BAR,Chocolate bars,PRODUCT_CATEGORY_BAR
+2,PRAL,Pralines,PRODUCT_CATEGORY_PRAL
+3,COCOA,Cocoa powder,PRODUCT_CATEGORY_COCOA
+4,SEAS,Seasonal products,PRODUCT_CATEGORY_SEAS
+5,PREM,Premium products,PRODUCT_CATEGORY_PREM

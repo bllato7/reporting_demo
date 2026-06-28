@@ -1,0 +1,187 @@
+﻿TranslationKey,LanguageCode,TranslationText
+CHANNEL_B2B,en-US,B2B customers
+CHANNEL_B2B,pl-PL,Klienci B2B
+CHANNEL_B2B,de-DE,B2B-Kunden
+CHANNEL_ONLINE,en-US,Online customers
+CHANNEL_ONLINE,pl-PL,Klienci online
+CHANNEL_ONLINE,de-DE,Onlinekunden
+CHANNEL_RETAIL,en-US,Retail chains
+CHANNEL_RETAIL,pl-PL,Sieci detaliczne
+CHANNEL_RETAIL,de-DE,Einzelhandelsketten
+CHANNEL_WHOLESALE,en-US,Wholesale distributors
+CHANNEL_WHOLESALE,pl-PL,Dystrybutorzy hurtowi
+CHANNEL_WHOLESALE,de-DE,Großhändler
+COUNTRY_DE,en-US,Germany
+COUNTRY_DE,pl-PL,Niemcy
+COUNTRY_DE,de-DE,Deutschland
+COUNTRY_PL,en-US,Poland
+COUNTRY_PL,pl-PL,Polska
+COUNTRY_PL,de-DE,Polen
+FSL_BS_AP,en-US,Trade Payables
+FSL_BS_AP,pl-PL,Zobowiazania handlowe
+FSL_BS_AP,de-DE,Verbindlichkeiten LuL
+FSL_BS_AR,en-US,Trade Receivables
+FSL_BS_AR,pl-PL,Naleznosci handlowe
+FSL_BS_AR,de-DE,Forderungen aus Lieferungen
+FSL_BS_CASH,en-US,Cash
+FSL_BS_CASH,pl-PL,Srodki pieniezne
+FSL_BS_CASH,de-DE,Liquide Mittel
+FSL_BS_EQUITY,en-US,Equity
+FSL_BS_EQUITY,pl-PL,Kapital
+FSL_BS_EQUITY,de-DE,Eigenkapital
+FSL_BS_FA,en-US,Fixed Assets
+FSL_BS_FA,pl-PL,Srodki trwale
+FSL_BS_FA,de-DE,Anlagevermögen
+FSL_BS_INV,en-US,Inventory
+FSL_BS_INV,pl-PL,Zapasy
+FSL_BS_INV,de-DE,Vorräte
+FSL_BS_LOANS,en-US,Loans
+FSL_BS_LOANS,pl-PL,Kredyty
+FSL_BS_LOANS,de-DE,Darlehen
+FSL_BS_RETAINED,en-US,Retained Earnings
+FSL_BS_RETAINED,pl-PL,Zyski zatrzymane
+FSL_BS_RETAINED,de-DE,Gewinnvortrag
+FSL_BS_TOTAL_ASSETS,en-US,Total Assets
+FSL_BS_TOTAL_ASSETS,pl-PL,Aktywa razem
+FSL_BS_TOTAL_ASSETS,de-DE,Bilanzsumme Aktiva
+FSL_BS_TOTAL_EQL,en-US,Total Equity and Liabilities
+FSL_BS_TOTAL_EQL,pl-PL,Pasywa razem
+FSL_BS_TOTAL_EQL,de-DE,Bilanzsumme Passiva
+FSL_BS_VAT,en-US,VAT Payable
+FSL_BS_VAT,pl-PL,VAT nalezny
+FSL_BS_VAT,de-DE,Umsatzsteuer
+FSL_CF_AP_CHANGE,en-US,Change in Payables
+FSL_CF_AP_CHANGE,pl-PL,Zmiana zobowiazan
+FSL_CF_AP_CHANGE,de-DE,Veränderung Verbindlichkeiten
+FSL_CF_AR_CHANGE,en-US,Change in Receivables
+FSL_CF_AR_CHANGE,pl-PL,Zmiana naleznosci
+FSL_CF_AR_CHANGE,de-DE,Veränderung Forderungen
+FSL_CF_CAPEX,en-US,Capex
+FSL_CF_CAPEX,pl-PL,Naklady inwestycyjne
+FSL_CF_CAPEX,de-DE,Investitionen
+FSL_CF_CLOSING_CASH,en-US,Closing Cash
+FSL_CF_CLOSING_CASH,pl-PL,Srodki na koniec okresu
+FSL_CF_CLOSING_CASH,de-DE,Endbestand liquide Mittel
+FSL_CF_DEPR,en-US,Depreciation
+FSL_CF_DEPR,pl-PL,Amortyzacja
+FSL_CF_DEPR,de-DE,Abschreibungen
+FSL_CF_FINANCING,en-US,Financing Cash Flow
+FSL_CF_FINANCING,pl-PL,Przeplywy finansowe
+FSL_CF_FINANCING,de-DE,Finanzierungs-Cashflow
+FSL_CF_INV_CHANGE,en-US,Change in Inventory
+FSL_CF_INV_CHANGE,pl-PL,Zmiana zapasow
+FSL_CF_INV_CHANGE,de-DE,Veränderung Vorräte
+FSL_CF_NET_CASH,en-US,Net Change in Cash
+FSL_CF_NET_CASH,pl-PL,Zmiana netto srodkow pienieznych
+FSL_CF_NET_CASH,de-DE,Nettoveränderung liquider Mittel
+FSL_CF_NET_PROFIT,en-US,Net Profit
+FSL_CF_NET_PROFIT,pl-PL,Zysk netto
+FSL_CF_NET_PROFIT,de-DE,Jahresüberschuss
+FSL_CF_OCF,en-US,Operating Cash Flow
+FSL_CF_OCF,pl-PL,Przeplywy operacyjne
+FSL_CF_OCF,de-DE,Operativer Cashflow
+FSL_CF_OPENING_CASH,en-US,Opening Cash
+FSL_CF_OPENING_CASH,pl-PL,Srodki na poczatek okresu
+FSL_CF_OPENING_CASH,de-DE,Anfangsbestand liquide Mittel
+FSL_PL_ADMIN_EXP,en-US,Admin Expenses
+FSL_PL_ADMIN_EXP,pl-PL,Koszty zarzadu
+FSL_PL_ADMIN_EXP,de-DE,Verwaltungskosten
+FSL_PL_COGS,en-US,COGS
+FSL_PL_COGS,pl-PL,Koszt wlasny sprzedazy
+FSL_PL_COGS,de-DE,Wareneinsatz
+FSL_PL_DEPR,en-US,Depreciation
+FSL_PL_DEPR,pl-PL,Amortyzacja
+FSL_PL_DEPR,de-DE,Abschreibungen
+FSL_PL_DISCOUNTS,en-US,Discounts
+FSL_PL_DISCOUNTS,pl-PL,Rabaty
+FSL_PL_DISCOUNTS,de-DE,Rabatte
+FSL_PL_EBIT,en-US,EBIT
+FSL_PL_EBIT,pl-PL,EBIT
+FSL_PL_EBIT,de-DE,EBIT
+FSL_PL_EBITDA,en-US,EBITDA
+FSL_PL_EBITDA,pl-PL,EBITDA
+FSL_PL_EBITDA,de-DE,EBITDA
+FSL_PL_GROSS_PROFIT,en-US,Gross Profit
+FSL_PL_GROSS_PROFIT,pl-PL,Zysk brutto na sprzedazy
+FSL_PL_GROSS_PROFIT,de-DE,Bruttogewinn
+FSL_PL_INTEREST,en-US,Interest
+FSL_PL_INTEREST,pl-PL,Odsetki
+FSL_PL_INTEREST,de-DE,Zinsen
+FSL_PL_NET_PROFIT,en-US,Net Profit
+FSL_PL_NET_PROFIT,pl-PL,Zysk netto
+FSL_PL_NET_PROFIT,de-DE,Jahresüberschuss
+FSL_PL_NET_REVENUE,en-US,Net Revenue
+FSL_PL_NET_REVENUE,pl-PL,Przychody netto
+FSL_PL_NET_REVENUE,de-DE,Nettoumsatz
+FSL_PL_PROD_OH,en-US,Production Overhead
+FSL_PL_PROD_OH,pl-PL,Koszty wydzialowe
+FSL_PL_PROD_OH,de-DE,Fertigungsgemeinkosten
+FSL_PL_REVENUE,en-US,Revenue
+FSL_PL_REVENUE,pl-PL,Przychody
+FSL_PL_REVENUE,de-DE,Umsatz
+FSL_PL_SALES_EXP,en-US,Sales Expenses
+FSL_PL_SALES_EXP,pl-PL,Koszty sprzedazy
+FSL_PL_SALES_EXP,de-DE,Vertriebskosten
+FSL_PL_TAX,en-US,Tax
+FSL_PL_TAX,pl-PL,Podatek
+FSL_PL_TAX,de-DE,Steuern
+MONTH_01,en-US,January
+MONTH_01,pl-PL,styczen
+MONTH_01,de-DE,Januar
+MONTH_02,en-US,February
+MONTH_02,pl-PL,luty
+MONTH_02,de-DE,Februar
+MONTH_03,en-US,March
+MONTH_03,pl-PL,marzec
+MONTH_03,de-DE,März
+MONTH_04,en-US,April
+MONTH_04,pl-PL,kwiecien
+MONTH_04,de-DE,April
+MONTH_05,en-US,May
+MONTH_05,pl-PL,maj
+MONTH_05,de-DE,Mai
+MONTH_06,en-US,June
+MONTH_06,pl-PL,czerwiec
+MONTH_06,de-DE,Juni
+MONTH_07,en-US,July
+MONTH_07,pl-PL,lipiec
+MONTH_07,de-DE,Juli
+MONTH_08,en-US,August
+MONTH_08,pl-PL,sierpien
+MONTH_08,de-DE,August
+MONTH_09,en-US,September
+MONTH_09,pl-PL,wrzesien
+MONTH_09,de-DE,September
+MONTH_10,en-US,October
+MONTH_10,pl-PL,pazdziernik
+MONTH_10,de-DE,Oktober
+MONTH_11,en-US,November
+MONTH_11,pl-PL,listopad
+MONTH_11,de-DE,November
+MONTH_12,en-US,December
+MONTH_12,pl-PL,grudzien
+MONTH_12,de-DE,Dezember
+PRODUCT_CATEGORY_BAR,en-US,Chocolate bars
+PRODUCT_CATEGORY_BAR,pl-PL,Tabliczki czekolady
+PRODUCT_CATEGORY_BAR,de-DE,Schokoladentafeln
+PRODUCT_CATEGORY_COCOA,en-US,Cocoa powder
+PRODUCT_CATEGORY_COCOA,pl-PL,Kakao w proszku
+PRODUCT_CATEGORY_COCOA,de-DE,Kakaopulver
+PRODUCT_CATEGORY_PRAL,en-US,Pralines
+PRODUCT_CATEGORY_PRAL,pl-PL,Praliny
+PRODUCT_CATEGORY_PRAL,de-DE,Pralinen
+PRODUCT_CATEGORY_PREM,en-US,Premium products
+PRODUCT_CATEGORY_PREM,pl-PL,Produkty premium
+PRODUCT_CATEGORY_PREM,de-DE,Premiumprodukte
+PRODUCT_CATEGORY_SEAS,en-US,Seasonal products
+PRODUCT_CATEGORY_SEAS,pl-PL,Produkty sezonowe
+PRODUCT_CATEGORY_SEAS,de-DE,Saisonprodukte
+SCENARIO_ACTUAL,en-US,Actual
+SCENARIO_ACTUAL,pl-PL,Wykonanie
+SCENARIO_ACTUAL,de-DE,Ist
+SCENARIO_BUDGET,en-US,Budget
+SCENARIO_BUDGET,pl-PL,Budzet
+SCENARIO_BUDGET,de-DE,Budget
+SCENARIO_FORECAST,en-US,Forecast
+SCENARIO_FORECAST,pl-PL,Prognoza
+SCENARIO_FORECAST,de-DE,Prognose

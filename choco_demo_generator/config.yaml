@@ -1,0 +1,26 @@
+seed: 4242
+months: 36
+start_month: 2023-01-01
+group_currency: EUR
+output_dir: output
+
+sql_server:
+  host: localhost
+  port: 11433
+  database: ChocoDemo
+  username: sa
+  password: ChocoDemo!2026
+  schema: dbo
+
+sales:
+  invoice_probability_per_customer_month: 0.42
+  unpaid_probability: 0.18
+  vat_rates:
+    PL: 0.23
+    DE: 0.19
+
+budget:
+  scenarios:
+    - ACTUAL
+    - BUDGET
+    - FORECAST

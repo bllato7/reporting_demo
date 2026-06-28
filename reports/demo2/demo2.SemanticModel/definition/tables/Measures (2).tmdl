@@ -1,0 +1,293 @@
+table 'Measures (2)'
+	lineageTag: 9bc7dfa5-59b3-47de-a84b-a6a68f7e4710
+
+	measure 'GL Amount Group' = ```
+			
+			SUM ( FactGeneralLedger[AmountGroup] ) /1000
+			
+			```
+		lineageTag: 99f915d0-af72-41b9-ac5b-34a7b1b188ad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GL Amount Local' =
+			
+			SUM ( FactGeneralLedger[AmountLocal] )
+		lineageTag: a2cf31dd-10cd-42e2-b10d-693da953ec39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet Amount Group' =
+			VAR MaxVisibleDate =
+			    MAX ( DimDate[Date] )
+			RETURN
+			CALCULATE (
+			    [GL Amount Group],
+			    FILTER (
+			        ALL ( DimDate ),
+			        DimDate[Date] <= MaxVisibleDate
+			    ),
+			    DimAccountGroup[StatementType] = "BS"
+			)
+		formatString: #,0.00;(#,0.00);-
+		lineageTag: ba75e03f-733a-4450-b8de-56938c35764f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet Amount Local' =
+			VAR MaxVisibleDate =
+			    MAX ( DimDate[Date] )
+			RETURN
+			CALCULATE (
+			    [GL Amount Local],
+			    FILTER (
+			        ALL ( DimDate ),
+			        DimDate[Date] <= MaxVisibleDate
+			    ),
+			    DimAccountGroup[StatementType] = "BS"
+			)
+		formatString: #,0.00;(#,0.00);-
+		lineageTag: dfa6411b-bac3-4a53-a22c-1c9cb8a237f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unclosed P&L Group' =
+			
+			VAR AsOfDateKey =
+			    MAX ( DimDate[DateKey] )
+			VAR PLAccountKeys =
+			    CALCULATETABLE (
+			        VALUES ( DimAccountGroup[GroupAccountKey] ),
+			        REMOVEFILTERS ( DimAccountGroup ),
+			        DimAccountGroup[StatementType] = "PL"
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( FactGeneralLedger[AmountGroup] ),
+			    FILTER (
+			        ALL ( FactGeneralLedger[PostingDateKey] ),
+			        FactGeneralLedger[PostingDateKey] <= AsOfDateKey
+			    ),
+			    TREATAS (
+			        PLAccountKeys,
+			        FactGeneralLedger[GroupAccountKey]
+			    )
+			)
+		lineageTag: 51894b91-ca31-437c-abc3-6e399a5a066b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet Check Group' =
+			
+			[Balance Sheet Amount Group] + [Unclosed P&L Group]
+		lineageTag: 409efe5a-48d9-4952-a996-be02acfd2f2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS - AG' =
+			
+			VAR AsOfDate =
+			    MAX ( DimDate[Date] )
+			
+			VAR SelectedAccountKey =
+			    SELECTEDVALUE ( DimAccountGroup[GroupAccountKey] )
+			
+			VAR CumulativeBalance =
+			    CALCULATE (
+			        [GL Amount Group],
+			        FILTER (
+			            ALL ( DimDate ),
+			            DimDate[Date] <= AsOfDate
+			        ),
+			        KEEPFILTERS ( DimAccountGroup[StatementType] = "BS" )
+			    )
+			
+			VAR UnclosedProfitLoss =
+			    CALCULATE (
+			        [GL Amount Group],
+			        FILTER (
+			            ALL ( DimDate ),
+			            DimDate[Date] <= AsOfDate
+			        ),
+			        REMOVEFILTERS ( DimAccountGroup ),
+			        DimAccountGroup[StatementType] = "PL"
+			    )
+			
+			RETURN
+			    IF (
+			        SelectedAccountKey = 3190,
+			        UnclosedProfitLoss,
+			        CumulativeBalance
+			    )
+		lineageTag: 56ac9031-5b63-4a0d-b601-5c743fa96658
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		lineageTag: e33fcf16-0738-404f-906b-9edc0cd8b665
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Balance Sheet Previous Month' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR PreviousMonthEnd =
+			    EOMONTH ( CurrentMonthEnd, -1 )
+			RETURN
+			CALCULATE (
+			    [Balance Sheet Amount],
+			    REMOVEFILTERS ( DimDate ),
+			    DimDate[Date] = PreviousMonthEnd
+			)
+		lineageTag: e25fa1db-5bb6-4b7e-adca-3f79e58c10d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet MoM Variance' =
+			
+			[Balance Sheet Amount]
+			    - [Balance Sheet Previous Month]
+		lineageTag: f19a40fd-d682-4b2c-a578-d9906b37a52f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet MoM Variance %' =
+			
+			DIVIDE (
+			    [Balance Sheet MoM Variance],
+			    [Balance Sheet Previous Month]
+			)
+		lineageTag: 82de01eb-af8b-491d-ba0d-d5614dc30965
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS - PY' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR PriorYearMonthEnd =
+			    EOMONTH ( CurrentMonthEnd, -12 )
+			RETURN
+			CALCULATE (
+			    [Balance Sheet Amount],
+			    REMOVEFILTERS ( DimDate ),
+			    DimDate[Date] = PriorYearMonthEnd
+			)
+		lineageTag: ab5adbaf-fc67-4662-91ab-4a8979b53b91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure BS-YoY-% =
+			
+			DIVIDE (
+			    [Balance Sheet YoY Variance],
+			    [BS - PY]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f11fdc3d-6bf8-41c7-8a0e-a2203e4b14aa
+
+	measure 'Balance Sheet YoY Variance' =
+			
+			[Balance Sheet Amount]
+			    - [BS - PY]
+		lineageTag: 3bdbc348-4e58-487a-811f-09a85e33f956
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show Last Three Available Months' =
+			
+			VAR LatestPostingDate =
+			    CALCULATE (
+			        MAX ( DimDate[Date] ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+			VAR FirstIncludedMonth =
+			    EOMONTH ( LatestPostingDate, -3 ) + 1
+			RETURN
+			    IF (
+			        MAX ( DimDate[Date] ) >= FirstIncludedMonth
+			            && MAX ( DimDate[Date] ) <= EOMONTH ( LatestPostingDate, 0 ),
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 2009937d-0da3-4913-868c-532fb80e608e
+
+	measure 'Balance Sheet Matrix Amount Local' =
+			
+			VAR AsOfDate =
+			    MAX ( DimDate[Date] )
+			
+			VAR SelectedAccountKey =
+			    SELECTEDVALUE ( DimAccountGroup[GroupAccountKey] )
+			
+			VAR CumulativeBalance =
+			    CALCULATE (
+			        [GL Amount Local],
+			        FILTER (
+			            ALL ( DimDate ),
+			            DimDate[Date] <= AsOfDate
+			        ),
+			        KEEPFILTERS ( DimAccountGroup[StatementType] = "BS" )
+			    )
+			
+			VAR UnclosedProfitLoss =
+			    CALCULATE (
+			        [GL Amount Local],
+			        FILTER (
+			            ALL ( DimDate ),
+			            DimDate[Date] <= AsOfDate
+			        ),
+			        REMOVEFILTERS ( DimAccountGroup ),
+			        DimAccountGroup[StatementType] = "PL"
+			    )
+			
+			RETURN
+			    IF ( SelectedAccountKey = 3190, UnclosedProfitLoss, CumulativeBalance )
+		lineageTag: 6062cd41-fb3f-4eae-84cc-e7170bcc0944
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Balance Sheet Amount' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Currency View'[View], "Group (EUR)" ),
+			    "Group (EUR)", [BS - AG],
+			    "Local", [Balance Sheet Matrix Amount Local]
+			)
+		lineageTag: 6b952798-92be-4ddb-ba8d-cb6b3bfa3da8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cash and Cash Equivalents' =
+			
+			CALCULATE (
+			    [Balance Sheet Amount],
+			    KEEPFILTERS (
+			        DimAccountGroup[GroupAccountKey] IN { 1000, 1010 }
+			    )
+			)
+		lineageTag: a1ea1f27-eb6e-476a-beb8-68ee1841e3d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: e8ae599a-4876-4353-958c-7723b6e7d1b5
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,115 @@
+table FactGeneralLedger
+
+	column GLTransactionKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GLTransactionKey
+
+	column AccountingDocumentNumber
+		dataType: string
+		sourceColumn: AccountingDocumentNumber
+
+	column LineNumber
+		dataType: int64
+		isNullable: false
+		sourceColumn: LineNumber
+
+	column PostingDateKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: PostingDateKey
+
+	column DocumentDateKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: DocumentDateKey
+
+	column CompanyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CompanyKey
+
+	column PlantKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: PlantKey
+
+	column LocalAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: LocalAccountKey
+
+	column GroupAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupAccountKey
+
+	column CostCenterKey
+		dataType: int64
+		sourceColumn: CostCenterKey
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		sourceColumn: ProductKey
+
+	column ScenarioKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: ScenarioKey
+
+	column LocalCurrencyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: LocalCurrencyKey
+
+	column GroupCurrencyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupCurrencyKey
+
+	column DebitAmountLocal
+		dataType: decimal
+		isNullable: false
+		sourceColumn: DebitAmountLocal
+
+	column CreditAmountLocal
+		dataType: decimal
+		isNullable: false
+		sourceColumn: CreditAmountLocal
+
+	column AmountLocal
+		dataType: decimal
+		isNullable: false
+		sourceColumn: AmountLocal
+
+	column AmountGroup
+		dataType: decimal
+		isNullable: false
+		sourceColumn: AmountGroup
+
+	column SourceDocumentType
+		dataType: string
+		sourceColumn: SourceDocumentType
+
+	column SourceDocumentNumber
+		dataType: string
+		sourceColumn: SourceDocumentNumber
+
+	column Description
+		dataType: string
+		sourceColumn: Description
+
+	partition FactGeneralLedger = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="FactGeneralLedger"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"GLTransactionKey", Int64.Type}, {"AccountingDocumentNumber", type text}, {"LineNumber", Int64.Type}, {"PostingDateKey", Int64.Type}, {"DocumentDateKey", Int64.Type}, {"CompanyKey", Int64.Type}, {"PlantKey", Int64.Type}, {"LocalAccountKey", Int64.Type}, {"GroupAccountKey", Int64.Type}, {"CostCenterKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ScenarioKey", Int64.Type}, {"LocalCurrencyKey", Int64.Type}, {"GroupCurrencyKey", Int64.Type}, {"DebitAmountLocal", type number}, {"CreditAmountLocal", type number}, {"AmountLocal", type number}, {"AmountGroup", type number}, {"SourceDocumentType", type text}, {"SourceDocumentNumber", type text}, {"Description", type text}})
+				in
+				    ChangedType

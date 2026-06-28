@@ -1,0 +1,53 @@
+table DimFinancialStatementLine
+	lineageTag: acc841e8-cc1c-4310-a433-6cbfab86b64a
+
+	column FinancialStatementLineKey
+		dataType: string
+		lineageTag: e5d98ea3-efdb-4d5d-bc85-1e076da56ee4
+		summarizeBy: none
+		sourceColumn: FinancialStatementLineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatementName
+		dataType: string
+		lineageTag: 60c7e9a1-fb5e-4310-9fb3-a3f8fe765ecc
+		summarizeBy: none
+		sourceColumn: StatementName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineName
+		dataType: string
+		lineageTag: 4783a508-98bb-4499-bc60-0c4040d34caf
+		summarizeBy: none
+		sourceColumn: LineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: c5fadd9d-7943-4794-8bfe-7ca4e96df793
+		summarizeBy: sum
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column TranslationKey
+		dataType: string
+		lineageTag: f82b7ee2-1fa1-48d7-9a1b-587d958e1b0d
+		summarizeBy: none
+		sourceColumn: TranslationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFinancialStatementLine = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimFinancialStatementLine = Source{[Schema="dbo",Item="DimFinancialStatementLine"]}[Data]
+				in
+				    dbo_DimFinancialStatementLine
+

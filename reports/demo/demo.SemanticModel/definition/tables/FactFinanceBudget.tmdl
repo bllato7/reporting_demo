@@ -1,0 +1,59 @@
+table FactFinanceBudget
+
+	column FinanceBudgetKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: FinanceBudgetKey
+
+	column MonthStartDateKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: MonthStartDateKey
+
+	column CompanyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CompanyKey
+
+	column GroupAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupAccountKey
+
+	column CostCenterKey
+		dataType: int64
+		sourceColumn: CostCenterKey
+
+	column ScenarioKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: ScenarioKey
+
+	column LocalCurrencyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: LocalCurrencyKey
+
+	column GroupCurrencyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupCurrencyKey
+
+	column BudgetAmountLocal
+		dataType: decimal
+		isNullable: false
+		sourceColumn: BudgetAmountLocal
+
+	column ScenarioName
+		dataType: string
+		sourceColumn: ScenarioName
+
+	partition FactFinanceBudget = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="FactFinanceBudget"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"FinanceBudgetKey", Int64.Type}, {"MonthStartDateKey", Int64.Type}, {"CompanyKey", Int64.Type}, {"GroupAccountKey", Int64.Type}, {"CostCenterKey", Int64.Type}, {"ScenarioKey", Int64.Type}, {"LocalCurrencyKey", Int64.Type}, {"GroupCurrencyKey", Int64.Type}, {"BudgetAmountLocal", type number}, {"ScenarioName", type text}})
+				in
+				    ChangedType

@@ -1,0 +1,34 @@
+model demo
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling"]
+
+ref table BridgeAccountToStatementLine
+ref table BridgeGLToSalesDocument
+ref table BridgeLocalToGroupAccount
+ref table DimAccountGroup
+ref table DimAccountLocal
+ref table DimCompany
+ref table DimCostCenter
+ref table DimCountry
+ref table DimCurrency
+ref table DimCustomer
+ref table DimDate
+ref table DimFinancialStatementLine
+ref table DimLanguage
+ref table DimPlant
+ref table DimProduct
+ref table DimProductCategory
+ref table DimSalesChannel
+ref table DimScenario
+ref table DimTranslation
+ref table FactExchangeRate
+ref table FactFinanceBudget
+ref table FactGeneralLedger
+ref table FactSalesInvoice
+

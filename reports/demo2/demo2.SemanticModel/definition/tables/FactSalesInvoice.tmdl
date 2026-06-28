@@ -1,0 +1,204 @@
+table FactSalesInvoice
+	lineageTag: 33121e44-468a-409d-9418-f73f3f2bcd4e
+
+	column SalesInvoiceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 63791ceb-5fc5-4f38-ab88-5f1b7790b4f2
+		summarizeBy: count
+		sourceColumn: SalesInvoiceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNumber
+		dataType: string
+		lineageTag: 358509dc-4648-4b2e-846d-f0b85743eb87
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 216e4970-4ee4-48d6-b21e-a16ad3124d9d
+		summarizeBy: sum
+		sourceColumn: InvoiceLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4682830d-22da-45a9-a83a-fdb0e4df9dee
+		summarizeBy: count
+		sourceColumn: InvoiceDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a0087f7b-8bcb-4204-b19c-8809be7b9f4f
+		summarizeBy: none
+		sourceColumn: CompanyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e7ef079-f942-4c3a-b34d-2cc9b8e72266
+		summarizeBy: count
+		sourceColumn: PlantKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ad1653ea-075a-4405-95ec-a1ae71d8604f
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b6a9cfa3-f5cd-4fa2-8011-29e1ce4c091c
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e1db3fcc-f8dc-4c02-8ee8-5602b62f64a3
+		summarizeBy: none
+		sourceColumn: SalesChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ef10c58c-5f0e-4c4b-9b01-a891430ddc61
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e5fd65f3-c879-4f4b-b648-bdeacc7679dd
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 3508786f-2631-4b95-bc3b-98b143c3f6e1
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossSalesAmount
+		dataType: double
+		lineageTag: b6bba75e-38a1-4e05-8278-c23b649ed748
+		summarizeBy: sum
+		sourceColumn: GrossSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 82ac5236-171d-4487-a075-6360a068f66b
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSalesAmount
+		dataType: double
+		lineageTag: 0ef9cfd0-64fe-4fc5-84ca-8a799d9778bd
+		summarizeBy: sum
+		sourceColumn: NetSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmount
+		dataType: double
+		lineageTag: 5ae3ea0e-6b0f-4c89-af61-ac31aa76d12b
+		summarizeBy: sum
+		sourceColumn: VATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGSAmount
+		dataType: double
+		lineageTag: 498ce76a-34d7-4e8e-b4f2-f6a3aef9c1bc
+		summarizeBy: sum
+		sourceColumn: COGSAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MarginAmount
+		dataType: double
+		lineageTag: 4cf3b0f3-b12a-4f6a-937b-3921b7453972
+		summarizeBy: sum
+		sourceColumn: MarginAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSalesAmountGroup
+		dataType: double
+		lineageTag: 52282f04-078c-4ebe-a722-efb9fabb2504
+		summarizeBy: sum
+		sourceColumn: NetSalesAmountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MarginAmountGroup
+		dataType: double
+		lineageTag: 390bef1f-00bb-4647-9e40-463f3efb3398
+		summarizeBy: sum
+		sourceColumn: MarginAmountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSalesInvoice = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_FactSalesInvoice = Source{[Schema="dbo",Item="FactSalesInvoice"]}[Data]
+				in
+				    dbo_FactSalesInvoice
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

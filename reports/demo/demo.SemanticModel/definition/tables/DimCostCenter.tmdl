@@ -1,0 +1,35 @@
+table DimCostCenter
+
+	column CostCenterKey
+		dataType: decimal
+		isNullable: false
+		sourceColumn: CostCenterKey
+
+	column CostCenterCode
+		dataType: decimal
+		isNullable: false
+		sourceColumn: CostCenterCode
+
+	column CostCenterName
+		dataType: decimal
+		isNullable: false
+		sourceColumn: CostCenterName
+
+	column Function
+		dataType: string
+		sourceColumn: Function
+
+	column CompanyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CompanyKey
+
+	partition DimCostCenter = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimCostCenter"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"CostCenterKey", type number}, {"CostCenterCode", type number}, {"CostCenterName", type number}, {"Function", type text}, {"CompanyKey", Int64.Type}})
+				in
+				    ChangedType

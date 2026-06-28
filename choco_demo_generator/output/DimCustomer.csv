@@ -1,0 +1,81 @@
+﻿CustomerKey,CustomerCode,CustomerName,CountryKey,SalesChannelKey,City,CreditDays
+1,PLC0001,Spółdzielnia Utrata s.c.,1,1,Nysa,30
+2,PLC0002,Stowarzyszenie Latek S.A.,1,3,Lębork,30
+3,PLC0003,Grupa Dąbroś Sp.j.,1,2,Słupsk,30
+4,PLC0004,Pasiak-Fuławka Sp.k.,1,4,Chrzanów,45
+5,PLC0005,Łuszczak S.A.,1,3,Cieszyn,30
+6,PLC0006,Skotarczak-Wieczerzak Sp. z o.o.,1,2,Nowy Sącz,14
+7,PLC0007,Tałaj-Przeklasa s.c.,1,4,Świecie,14
+8,PLC0008,Kuśnierek-Paliga Sp. z o.o. Sp.k.,1,3,Wejherowo,45
+9,PLC0009,Rećko S.A.,1,3,Czechowice-Dziedzice,30
+10,PLC0010,FPUH Grabczak,1,1,Krotoszyn,30
+11,PLC0011,Fundacja Piekarek Sp.k.,1,1,Zgierz,45
+12,PLC0012,Potęga-Wocial s.c.,1,1,Wołomin,30
+13,PLC0013,Fundacja Fiołek,1,2,Wieluń,45
+14,PLC0014,Stowarzyszenie Komuda s.c.,1,2,Jastrzębie-Zdrój,45
+15,PLC0015,Fundacja Grunt,1,4,Olsztyn,60
+16,PLC0016,Woźniczko Sp.j.,1,3,Nowa Sól,30
+17,PLC0017,Fundacja Kosela Sp.j.,1,3,Suwałki,45
+18,PLC0018,Arendarczyk Sp.j.,1,2,Żyrardów,45
+19,PLC0019,Gabinety Picheta-Wójcikiewicz i syn s.c.,1,2,Leszno,30
+20,PLC0020,FPUH Kuncewicz,1,1,Police,30
+21,PLC0021,Grupa Ostapczuk i syn s.c.,1,1,Toruń,14
+22,PLC0022,Spółdzielnia Smętek-Sypek Sp. z o.o.,1,2,Piastów,45
+23,PLC0023,Wojniak s.c.,1,1,Chojnice,30
+24,PLC0024,FPUH Roś-Kierepka i syn s.c.,1,1,Przemyśl,14
+25,PLC0025,Fundacja Szarejko Sp.j.,1,1,Skierniewice,45
+26,PLC0026,Świgoń-Sysło i syn s.c.,1,2,Świdnik,14
+27,PLC0027,Grupa Wiertel-Bartłomiejczyk Sp.k.,1,2,Elbląg,30
+28,PLC0028,Gabinety Bogusiewicz S.A.,1,1,Żary,30
+29,PLC0029,FPUH Łuszczyk,1,2,Elbląg,30
+30,PLC0030,PPUH Kuczaj-Miodek i syn s.c.,1,1,Szczecin,60
+31,PLC0031,Kozieja i syn s.c.,1,1,Piotrków Trybunalski,45
+32,PLC0032,Juroszek Sp.j.,1,3,Włocławek,14
+33,PLC0033,Kochman-Kolber Sp. z o.o. Sp.k.,1,1,Koszalin,30
+34,PLC0034,Grupa Węgrzynowicz,1,3,Knurów,45
+35,PLC0035,PPUH Oleszko Sp. z o.o. Sp.k.,1,1,Mielec,30
+36,PLC0036,Praczyk-Rząd Sp. z o.o.,1,2,Świecie,30
+37,PLC0037,Ochab-Przystupa s.c.,1,1,Tarnów,60
+38,PLC0038,Jasica-Bereś S.A.,1,1,Zabrze,30
+39,PLC0039,Stowarzyszenie Startek-Kroll Sp. z o.o.,1,3,Goleniów,30
+40,PLC0040,Gabinety Lisik Sp. z o.o. Sp.k.,1,2,Sieradz,30
+41,PLC0041,Kryza-Dziób i syn s.c.,1,2,Nowy Sącz,60
+42,PLC0042,Goska-Brachman s.c.,1,3,Mława,30
+43,DEC0043,Kusch Ernst GmbH & Co. KGaA,2,3,Calau,45
+44,DEC0044,Hesse GmbH & Co. OHG,2,1,Vilsbiburg,45
+45,DEC0045,Wulff GmbH,2,3,Schongau,45
+46,DEC0046,Gorlitz Weller e.G.,2,4,Zeulenroda,30
+47,DEC0047,Bähr e.V.,2,1,Bad Langensalza,30
+48,DEC0048,Mitschke Roht GmbH,2,1,Deggendorf,60
+49,DEC0049,Junitz GmbH & Co. KG,2,1,Stendal,30
+50,DEC0050,Klemm GmbH & Co. KGaA,2,1,Hagenow,30
+51,DEC0051,Stey,2,1,Fürstenwalde,60
+52,DEC0052,Hofmann,2,1,Bautzen,45
+53,DEC0053,Gierschner,2,2,Borken,45
+54,DEC0054,Loos Tschentscher AG & Co. KG,2,3,Bersenbrück,45
+55,DEC0055,Eberth KGaA,2,4,Goslar,60
+56,DEC0056,Etzold KG,2,1,Hildesheim,30
+57,DEC0057,Wernecke,2,1,Aschaffenburg,45
+58,DEC0058,Kruschwitz Fiebig OHG mbH,2,2,Pegnitz,14
+59,DEC0059,Rust GmbH & Co. KG,2,1,Brandenburg,60
+60,DEC0060,Fischer GmbH & Co. KG,2,3,Hechingen,30
+61,DEC0061,Heuser Haase OHG mbH,2,1,Marienberg,30
+62,DEC0062,Paffrath Anders GbR,2,2,Marktheidenfeld,45
+63,DEC0063,Eberhardt,2,2,Suhl,30
+64,DEC0064,Barkholz Kambs AG,2,3,Gräfenhainichen,14
+65,DEC0065,Koch GmbH & Co. KG,2,4,Bamberg,30
+66,DEC0066,Neureuther Köhler GmbH & Co. KGaA,2,3,Dessau,30
+67,DEC0067,Staude AG,2,3,Rehau,60
+68,DEC0068,Mende Barth AG,2,4,Rudolstadt,30
+69,DEC0069,Weinhold GmbH,2,2,Eisenhüttenstadt,30
+70,DEC0070,Pruschke Eckbauer KG,2,4,Bremen,14
+71,DEC0071,Gertz GbR,2,2,Soltau,45
+72,DEC0072,Süßebier AG,2,1,Neubrandenburg,45
+73,DEC0073,Trubin KG,2,2,Gera,45
+74,DEC0074,Mosemann GbR,2,1,Göttingen,14
+75,DEC0075,Jacobi Jäckel Seidel AG,2,1,Potsdam,30
+76,DEC0076,Henschel GmbH & Co. KG,2,2,Döbeln,30
+77,DEC0077,Klemt,2,3,Kehl,45
+78,DEC0078,Adolph Schaaf GbR,2,4,Erbisdorf,60
+79,DEC0079,Nerger Walter AG & Co. KGaA,2,3,Rostock,30
+80,DEC0080,Dietz Hecker KG,2,2,Melsungen,30

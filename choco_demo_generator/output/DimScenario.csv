@@ -1,0 +1,4 @@
+﻿ScenarioKey,ScenarioCode,ScenarioName,TranslationKey
+1,ACTUAL,Actual,SCENARIO_ACTUAL
+2,BUDGET,Budget,SCENARIO_BUDGET
+3,FORECAST,Forecast,SCENARIO_FORECAST

@@ -1,0 +1,55 @@
+table DimAccountLocal
+	lineageTag: c3f3b03e-1eca-4297-9dab-e996a1c24a72
+
+	column LocalAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a991e1cd-edd0-41bc-8c1a-4e5d57b96958
+		summarizeBy: count
+		sourceColumn: LocalAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5764dfb9-9a67-4e4f-9f9d-484ca40c4ff8
+		summarizeBy: none
+		sourceColumn: CompanyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalAccountCode
+		dataType: string
+		lineageTag: 32eda058-ad6a-4a59-aaa2-acb52bd56287
+		summarizeBy: none
+		sourceColumn: LocalAccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalAccountName
+		dataType: string
+		lineageTag: f0d8a5f3-e6bb-4946-a3ce-c72e53195714
+		summarizeBy: none
+		sourceColumn: LocalAccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 864612a6-2b02-4e6f-989a-f8187083eca9
+		summarizeBy: none
+		sourceColumn: GroupAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimAccountLocal = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimAccountLocal = Source{[Schema="dbo",Item="DimAccountLocal"]}[Data]
+				in
+				    dbo_DimAccountLocal
+

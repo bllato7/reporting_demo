@@ -1,0 +1,45 @@
+table DimSalesChannel
+	lineageTag: 254773b8-7761-4521-8d6a-8482cfaa73d2
+
+	column SalesChannelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 70cab062-39b9-4e8a-9975-aa7028fb7ee2
+		summarizeBy: none
+		sourceColumn: SalesChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannelCode
+		dataType: string
+		lineageTag: 3b73604d-c2d8-4dda-85b4-b91c90545f5a
+		summarizeBy: none
+		sourceColumn: SalesChannelCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannelName
+		dataType: string
+		lineageTag: 8e932104-8b42-475e-adef-764036139967
+		summarizeBy: none
+		sourceColumn: SalesChannelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TranslationKey
+		dataType: string
+		lineageTag: ff44e397-433b-428c-94c1-a724555f81c0
+		summarizeBy: none
+		sourceColumn: TranslationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesChannel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimSalesChannel = Source{[Schema="dbo",Item="DimSalesChannel"]}[Data]
+				in
+				    dbo_DimSalesChannel
+

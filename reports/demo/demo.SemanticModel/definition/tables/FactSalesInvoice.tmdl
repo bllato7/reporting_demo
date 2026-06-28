@@ -1,0 +1,110 @@
+table FactSalesInvoice
+
+	column SalesInvoiceKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: SalesInvoiceKey
+
+	column InvoiceNumber
+		dataType: string
+		sourceColumn: InvoiceNumber
+
+	column InvoiceLineNumber
+		dataType: int64
+		isNullable: false
+		sourceColumn: InvoiceLineNumber
+
+	column InvoiceDateKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: InvoiceDateKey
+
+	column CompanyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CompanyKey
+
+	column PlantKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: PlantKey
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: ProductKey
+
+	column SalesChannelKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: SalesChannelKey
+
+	column CurrencyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CurrencyKey
+
+	column Quantity
+		dataType: int64
+		isNullable: false
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: decimal
+		isNullable: false
+		sourceColumn: UnitPrice
+
+	column GrossSalesAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: GrossSalesAmount
+
+	column DiscountAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: DiscountAmount
+
+	column NetSalesAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: NetSalesAmount
+
+	column VATAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: VATAmount
+
+	column COGSAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: COGSAmount
+
+	column MarginAmount
+		dataType: decimal
+		isNullable: false
+		sourceColumn: MarginAmount
+
+	column NetSalesAmountGroup
+		dataType: decimal
+		isNullable: false
+		sourceColumn: NetSalesAmountGroup
+
+	column MarginAmountGroup
+		dataType: decimal
+		isNullable: false
+		sourceColumn: MarginAmountGroup
+
+	partition FactSalesInvoice = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="FactSalesInvoice"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"SalesInvoiceKey", Int64.Type}, {"InvoiceNumber", type text}, {"InvoiceLineNumber", Int64.Type}, {"InvoiceDateKey", Int64.Type}, {"CompanyKey", Int64.Type}, {"PlantKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"SalesChannelKey", Int64.Type}, {"CurrencyKey", Int64.Type}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"GrossSalesAmount", type number}, {"DiscountAmount", type number}, {"NetSalesAmount", type number}, {"VATAmount", type number}, {"COGSAmount", type number}, {"MarginAmount", type number}, {"NetSalesAmountGroup", type number}, {"MarginAmountGroup", type number}})
+				in
+				    ChangedType

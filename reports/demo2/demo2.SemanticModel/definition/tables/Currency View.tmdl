@@ -1,0 +1,25 @@
+table 'Currency View'
+	lineageTag: 691556fb-f2cf-4ef1-b506-96bd4c17b787
+
+	column View
+		lineageTag: 52c6165f-9a01-45dd-b7ab-6530dbbd295e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [View]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Currency View' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "View", STRING,
+				    {
+				        { "Group (EUR)" },
+				        { "Local" }
+				    }
+				)
+
+	annotation PBI_Id = d9a9acf0d52a4c0fa39d7f84764b9978
+

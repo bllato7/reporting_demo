@@ -1,0 +1,4 @@
+/// Demo Power BI project semantic model.
+database demo
+	compatibilityLevel: 1700
+

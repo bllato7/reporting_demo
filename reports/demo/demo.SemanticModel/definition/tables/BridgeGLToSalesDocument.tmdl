@@ -1,0 +1,24 @@
+table BridgeGLToSalesDocument
+
+	column GLTransactionKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GLTransactionKey
+
+	column SalesInvoiceNumber
+		dataType: string
+		sourceColumn: SalesInvoiceNumber
+
+	column LinkType
+		dataType: string
+		sourceColumn: LinkType
+
+	partition BridgeGLToSalesDocument = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="BridgeGLToSalesDocument"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"GLTransactionKey", Int64.Type}, {"SalesInvoiceNumber", type text}, {"LinkType", type text}})
+				in
+				    ChangedType

@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+
+annotation PBI_QueryOrder = ["DimDate","BridgeAccountToStatementLine","BridgeGLToSalesDocument","BridgeLocalToGroupAccount","DimAccountGroup","DimAccountLocal","DimCompany","DimCostCenter","DimCountry","DimCurrency","DimCustomer","DimFinancialStatementLine","DimLanguage","DimPlant","DimProduct","DimProductCategory","DimSalesChannel","DimTranslation","FactExchangeRate","FactFinanceBudget","FactGeneralLedger","FactSalesInvoice","Measures (2)"]
+
+ref table DimDate
+ref table BridgeAccountToStatementLine
+ref table BridgeGLToSalesDocument
+ref table BridgeLocalToGroupAccount
+ref table DimAccountGroup
+ref table DimAccountLocal
+ref table DimCompany
+ref table DimCostCenter
+ref table DimCountry
+ref table DimCurrency
+ref table DimCustomer
+ref table DimFinancialStatementLine
+ref table DimLanguage
+ref table DimPlant
+ref table DimProduct
+ref table DimProductCategory
+ref table DimSalesChannel
+ref table DimTranslation
+ref table FactExchangeRate
+ref table FactFinanceBudget
+ref table FactGeneralLedger
+ref table FactSalesInvoice
+ref table 'Measures (2)'
+ref table 'Currency View'
+ref table DateTableTemplate_950d1c95-3135-4199-84a2-2f47bac436ce
+ref table LocalDateTable_26a6202b-0311-41d3-ab7c-bc9f1930c8d3
+
+ref cultureInfo en-US
+

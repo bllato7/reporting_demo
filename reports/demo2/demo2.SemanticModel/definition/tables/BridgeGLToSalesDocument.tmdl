@@ -1,0 +1,37 @@
+table BridgeGLToSalesDocument
+	lineageTag: 0bafd3c0-e7b6-4418-9d2f-cb2441af4b4e
+
+	column GLTransactionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a298cb1-1033-4866-b26e-233fdbf38226
+		summarizeBy: none
+		sourceColumn: GLTransactionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesInvoiceNumber
+		dataType: string
+		lineageTag: e19c41b8-7422-4690-99f3-229ee6dc8050
+		summarizeBy: none
+		sourceColumn: SalesInvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinkType
+		dataType: string
+		lineageTag: 632c6c91-9ed4-4375-9848-7ef073ba6e69
+		summarizeBy: none
+		sourceColumn: LinkType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BridgeGLToSalesDocument = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_BridgeGLToSalesDocument = Source{[Schema="dbo",Item="BridgeGLToSalesDocument"]}[Data]
+				in
+				    dbo_BridgeGLToSalesDocument
+

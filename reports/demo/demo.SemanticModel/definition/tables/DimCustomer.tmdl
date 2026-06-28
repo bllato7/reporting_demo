@@ -1,0 +1,42 @@
+table DimCustomer
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CustomerKey
+
+	column CustomerCode
+		dataType: string
+		sourceColumn: CustomerCode
+
+	column CustomerName
+		dataType: string
+		sourceColumn: CustomerName
+
+	column CountryKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CountryKey
+
+	column SalesChannelKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: SalesChannelKey
+
+	column City
+		dataType: string
+		sourceColumn: City
+
+	column CreditDays
+		dataType: string
+		sourceColumn: CreditDays
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimCustomer"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"CustomerKey", Int64.Type}, {"CustomerCode", type text}, {"CustomerName", type text}, {"CountryKey", Int64.Type}, {"SalesChannelKey", Int64.Type}, {"City", type text}, {"CreditDays", type text}})
+				in
+				    ChangedType

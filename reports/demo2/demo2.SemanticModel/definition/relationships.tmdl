@@ -1,0 +1,17 @@
+relationship ed7f8431-733a-af73-49da-7a4a0518f035
+	fromColumn: FactGeneralLedger.GroupAccountKey
+	toColumn: DimAccountGroup.GroupAccountKey
+
+relationship 440a6539-b4c6-8cd8-1ad1-d7c159229553
+	fromColumn: FactGeneralLedger.PostingDateKey
+	toColumn: DimDate.DateKey
+
+relationship 698d2b73-1d7d-4fdc-b154-3489054caf6b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_26a6202b-0311-41d3-ab7c-bc9f1930c8d3.Date
+
+relationship 3879fd6a-27f9-350f-2c9a-0351891b6dc5
+	fromColumn: FactGeneralLedger.CompanyKey
+	toColumn: DimCompany.CompanyKey
+

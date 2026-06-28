@@ -1,0 +1,102 @@
+table FactFinanceBudget
+	lineageTag: f5383d69-648c-4e40-8b73-41d1d46c4553
+
+	column FinanceBudgetKey
+		dataType: int64
+		formatString: 0
+		lineageTag: eee86e74-542c-4c1e-8ad6-e58cdc3f8fc4
+		summarizeBy: count
+		sourceColumn: FinanceBudgetKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b6d5e32a-717c-402e-bf00-be048675038c
+		summarizeBy: count
+		sourceColumn: MonthStartDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e8c9038-055f-4b04-a0ba-3ea65254be4d
+		summarizeBy: none
+		sourceColumn: CompanyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d449b634-2b2c-42a5-9ff2-7ed9c0103308
+		summarizeBy: none
+		sourceColumn: GroupAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenterKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6795250e-1548-4169-b478-1d32875261b3
+		summarizeBy: count
+		sourceColumn: CostCenterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f7a6e938-1cfb-430a-a257-affea88847c0
+		summarizeBy: count
+		sourceColumn: ScenarioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalCurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 081e1218-468a-46a8-87e9-c5ba906e7147
+		summarizeBy: count
+		sourceColumn: LocalCurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupCurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 19de7025-d37e-43ff-965a-3818e59ee167
+		summarizeBy: count
+		sourceColumn: GroupCurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetAmountLocal
+		dataType: double
+		lineageTag: 87a3d2e5-5f2d-48b5-a20f-4f0fe8495003
+		summarizeBy: sum
+		sourceColumn: BudgetAmountLocal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ScenarioName
+		dataType: string
+		lineageTag: ba41f8bf-c537-43c1-9150-bf0fd19a9749
+		summarizeBy: none
+		sourceColumn: ScenarioName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactFinanceBudget = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_FactFinanceBudget = Source{[Schema="dbo",Item="FactFinanceBudget"]}[Data]
+				in
+				    dbo_FactFinanceBudget
+

@@ -1,0 +1,103 @@
+table DimAccountGroup
+	lineageTag: d0529e79-5a9d-4114-9d8b-6183fb5c996d
+
+	column GroupAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 77ecaffb-0445-4c58-b164-7775f3315046
+		summarizeBy: none
+		sourceColumn: GroupAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountCode
+		dataType: string
+		lineageTag: 469253c7-4b37-4632-86aa-54039f979529
+		summarizeBy: none
+		sourceColumn: GroupAccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountName
+		dataType: string
+		lineageTag: ad03a1f9-c067-47f4-af17-5df60f283780
+		summarizeBy: none
+		sourceColumn: GroupAccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatementType
+		dataType: string
+		lineageTag: 99f880fb-d160-4c49-beec-677150e2b791
+		summarizeBy: none
+		sourceColumn: StatementType
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountType
+		dataType: string
+		lineageTag: 7db8e05c-eb25-4994-942c-5f1b77fe4226
+		summarizeBy: none
+		sourceColumn: AccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialStatementLineKey
+		dataType: string
+		lineageTag: ad6af2d2-ad9e-4e85-a3b9-1a307b8f3e01
+		summarizeBy: none
+		sourceColumn: FinancialStatementLineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLevel1
+		dataType: string
+		lineageTag: 02b9a0a0-9d51-4020-8978-aa6c05d1c636
+		summarizeBy: none
+		sourceColumn: AccountLevel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLevel2
+		dataType: string
+		lineageTag: f55985b0-06ce-47b0-87f8-c499fcc42f31
+		summarizeBy: none
+		sourceColumn: AccountLevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLevel3
+		dataType: string
+		lineageTag: 72314afb-e9e4-421d-90b9-96be10ae2822
+		summarizeBy: none
+		sourceColumn: AccountLevel3
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountSortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 453548d2-b177-421e-956a-276a9616de60
+		summarizeBy: none
+		sourceColumn: AccountSortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPostingAccount
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc68cd55-de88-4087-9d8f-d542ea214caa
+		summarizeBy: none
+		sourceColumn: IsPostingAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimAccountGroup = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimAccountGroup = Source{[Schema="dbo",Item="DimAccountGroup"]}[Data]
+				in
+				    dbo_DimAccountGroup
+

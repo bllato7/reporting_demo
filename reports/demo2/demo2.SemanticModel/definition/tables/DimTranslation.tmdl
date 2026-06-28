@@ -1,0 +1,40 @@
+table DimTranslation
+	lineageTag: f50d2df2-61ff-4181-bf30-d98c063aed1e
+
+	column TranslationKey
+		dataType: string
+		lineageTag: 07d41db3-65d7-4dc0-93dc-9bea3a021cde
+		summarizeBy: none
+		sourceColumn: TranslationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LanguageCode
+		dataType: string
+		lineageTag: 08eb971f-e785-4d4f-8181-9e19a720daf9
+		summarizeBy: none
+		sourceColumn: LanguageCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column TranslationText
+		dataType: string
+		lineageTag: 0e6f2e99-4a8f-4848-aa3e-abf203b13d3a
+		summarizeBy: none
+		sourceColumn: TranslationText
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTranslation = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_DimTranslation = Source{[Schema="dbo",Item="DimTranslation"]}[Data]
+				in
+				    dbo_DimTranslation
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

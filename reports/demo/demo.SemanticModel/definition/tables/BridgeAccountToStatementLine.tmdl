@@ -1,0 +1,21 @@
+table BridgeAccountToStatementLine
+
+	column GroupAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupAccountKey
+
+	column FinancialStatementLineKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: FinancialStatementLineKey
+
+	partition BridgeAccountToStatementLine = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="BridgeAccountToStatementLine"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"GroupAccountKey", Int64.Type}, {"FinancialStatementLineKey", Int64.Type}})
+				in
+				    ChangedType

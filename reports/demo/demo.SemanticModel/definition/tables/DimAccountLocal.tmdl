@@ -1,0 +1,34 @@
+table DimAccountLocal
+
+	column LocalAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: LocalAccountKey
+
+	column CompanyKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: CompanyKey
+
+	column LocalAccountCode
+		dataType: string
+		sourceColumn: LocalAccountCode
+
+	column LocalAccountName
+		dataType: string
+		sourceColumn: LocalAccountName
+
+	column GroupAccountKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: GroupAccountKey
+
+	partition DimAccountLocal = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimAccountLocal"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"LocalAccountKey", Int64.Type}, {"CompanyKey", Int64.Type}, {"LocalAccountCode", type text}, {"LocalAccountName", type text}, {"GroupAccountKey", Int64.Type}})
+				in
+				    ChangedType

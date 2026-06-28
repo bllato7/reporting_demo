@@ -1,0 +1,38 @@
+table BridgeLocalToGroupAccount
+	lineageTag: 3d9e574d-b0b1-4de0-9969-0df5ba2520f8
+
+	column LocalAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b49be320-d816-4520-bfaf-884bf03cdbf4
+		summarizeBy: count
+		sourceColumn: LocalAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 99a2a478-1cf7-499e-b07d-7e7ee639278f
+		summarizeBy: none
+		sourceColumn: GroupAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MappingType
+		dataType: string
+		lineageTag: 965f28b1-53fc-4f9e-823d-96ee46eb71ce
+		summarizeBy: none
+		sourceColumn: MappingType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BridgeLocalToGroupAccount = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost, 11433", "ChocoDemo"),
+				    dbo_BridgeLocalToGroupAccount = Source{[Schema="dbo",Item="BridgeLocalToGroupAccount"]}[Data]
+				in
+				    dbo_BridgeLocalToGroupAccount
+

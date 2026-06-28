@@ -1,0 +1,24 @@
+table DimLanguage
+
+	column LanguageKey
+		dataType: int64
+		isNullable: false
+		sourceColumn: LanguageKey
+
+	column LanguageCode
+		dataType: string
+		sourceColumn: LanguageCode
+
+	column LanguageName
+		dataType: string
+		sourceColumn: LanguageName
+
+	partition DimLanguage = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost,11433", "ChocoDemo", [CreateNavigationProperties=false]),
+				    TableData = Source{[Schema="dbo", Item="DimLanguage"]}[Data],
+				    ChangedType = Table.TransformColumnTypes(TableData, {{"LanguageKey", Int64.Type}, {"LanguageCode", type text}, {"LanguageName", type text}})
+				in
+				    ChangedType
