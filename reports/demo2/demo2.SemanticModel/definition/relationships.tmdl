@@ -15,3 +15,10 @@ relationship 3879fd6a-27f9-350f-2c9a-0351891b6dc5
 	fromColumn: FactGeneralLedger.CompanyKey
 	toColumn: DimCompany.CompanyKey
 
+relationship 87302f1e-14d8-0851-ff90-7cc844d09006
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Language.Language
+	toColumn: LN_Amount.LN_Amount
+

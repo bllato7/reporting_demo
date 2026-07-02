@@ -19357,6 +19357,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.452
 			          }
+			        },
+			        {
+			          "English": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -19758,7 +19768,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Measures (2)",
-			          "ConceptualProperty": "BS - AG"
+			          "ConceptualProperty": "Balance Sheet Matrix Amount Group"
 			        }
 			      },
 			      "State": "Generated",
@@ -20068,7 +20078,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Measures (2)",
-			          "ConceptualProperty": "BS - PY"
+			          "ConceptualProperty": "Balance Sheet Previous Year"
 			        }
 			      },
 			      "State": "Generated",

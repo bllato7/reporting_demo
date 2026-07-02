@@ -1,0 +1,48 @@
+table LN_Amount
+	lineageTag: 6221b176-7e71-4dd1-b2dc-d910de222a53
+
+	column LN_Amount
+		lineageTag: d36fe67d-5cd9-46fc-88f0-1fbe4a3e24ae
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'LN_Amount Order'
+
+		relatedColumnDetails
+			groupByColumn: 'LN_Amount Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LN_Amount Fields'
+		isHidden
+		lineageTag: 6bf0de6e-1b8d-4b8f-8c13-807324adbc0c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'LN_Amount Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LN_Amount Order'
+		isHidden
+		formatString: 0
+		lineageTag: fa45c11a-2220-4326-a9db-3d3335b81011
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LN_Amount = calculated
+		mode: import
+		source =
+				{
+				    ("Polski", NAMEOF('Measures (2)'[GL Amount Group]), 0),
+				    ("English", NAMEOF('Measures (2)'[GL Amount Local]), 1)
+				}
+
+	annotation PBI_Id = 860cb1649dd84c70bebcb5ee33b8eb0a
+

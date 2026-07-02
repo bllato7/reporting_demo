@@ -12,7 +12,7 @@ table 'Measures (2)'
 
 	measure 'GL Amount Local' =
 			
-			SUM ( FactGeneralLedger[AmountLocal] )
+			SUM ( FactGeneralLedger[AmountLocal] ) / 1000
 		lineageTag: a2cf31dd-10cd-42e2-b10d-693da953ec39
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -84,7 +84,7 @@ table 'Measures (2)'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'BS - AG' =
+	measure 'Balance Sheet Matrix Amount Group' =
 			
 			VAR AsOfDate =
 			    MAX ( DimDate[Date] )
@@ -162,7 +162,7 @@ table 'Measures (2)'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'BS - PY' =
+	measure 'Balance Sheet Previous Year' =
 			
 			VAR CurrentMonthEnd =
 			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
@@ -182,7 +182,7 @@ table 'Measures (2)'
 			
 			DIVIDE (
 			    [Balance Sheet YoY Variance],
-			    [BS - PY]
+			    [Balance Sheet Previous Year]
 			)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f11fdc3d-6bf8-41c7-8a0e-a2203e4b14aa
@@ -190,7 +190,7 @@ table 'Measures (2)'
 	measure 'Balance Sheet YoY Variance' =
 			
 			[Balance Sheet Amount]
-			    - [BS - PY]
+			    - [Balance Sheet Previous Year]
 		lineageTag: 3bdbc348-4e58-487a-811f-09a85e33f956
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -253,7 +253,7 @@ table 'Measures (2)'
 			
 			SWITCH (
 			    SELECTEDVALUE ( 'Currency View'[View], "Group (EUR)" ),
-			    "Group (EUR)", [BS - AG],
+			    "Group (EUR)", [Balance Sheet Matrix Amount Group],
 			    "Local", [Balance Sheet Matrix Amount Local]
 			)
 		lineageTag: 6b952798-92be-4ddb-ba8d-cb6b3bfa3da8
@@ -271,6 +271,137 @@ table 'Measures (2)'
 		lineageTag: a1ea1f27-eb6e-476a-beb8-68ee1841e3d2
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS 3M Average' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR HistoryMonths =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( ALL ( DimDate ), DimDate[YearMonth] ),
+			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
+			        ),
+			        [MonthEnd] < CurrentMonthEnd
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			    )
+			RETURN
+			AVERAGEX (
+			    HistoryMonths,
+			    VAR MonthEndDate = [MonthEnd]
+			    RETURN
+			        CALCULATE (
+			            [Balance Sheet Amount],
+			            REMOVEFILTERS ( DimDate ),
+			            DimDate[Date] = MonthEndDate
+			        )
+			)
+		lineageTag: 1690729d-93fc-4744-8e27-02e29d1225d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS 3M StdDev' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR HistoryMonths =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( ALL ( DimDate ), DimDate[YearMonth] ),
+			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
+			        ),
+			        [MonthEnd] < CurrentMonthEnd
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			    )
+			RETURN
+			STDEVX.S (
+			    HistoryMonths,
+			    VAR MonthEndDate = [MonthEnd]
+			    RETURN
+			        CALCULATE (
+			            [Balance Sheet Amount],
+			            REMOVEFILTERS ( DimDate ),
+			            DimDate[Date] = MonthEndDate
+			        )
+			)
+		lineageTag: 7803fcb0-086d-4668-a5fb-5aea7f584c2c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Upper Control 1.5' =
+			
+			[BS 3M Average] + 1.5 * [BS 3M StdDev]
+		lineageTag: bf2cb206-283c-4413-80ae-389b72a3f933
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Upper Control 2.5' =
+			
+			[BS 3M Average] + 2.5 * [BS 3M StdDev]
+		lineageTag: 70fd49f8-136a-4890-96d6-9ced153687c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Lower Control 1.5' =
+			
+			[BS 3M Average] - 1.5 * [BS 3M StdDev]
+		lineageTag: fea27a7a-9317-46f0-bcc7-3465415b9d6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Lower Control 2.5' =
+			
+			[BS 3M Average] - 2.5 * [BS 3M StdDev]
+		lineageTag: 1f132e82-3b3d-4a6b-b7a0-eff46769f2e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Variance Indicator' =
+			
+			VAR CurrentValue =
+			    [Balance Sheet Amount]
+			VAR Avg3M =
+			    [BS 3M Average]
+			VAR Std3M =
+			    [BS 3M StdDev]
+			VAR Upper25 =
+			    [BS Upper Control 2.5]
+			VAR Upper15 =
+			    [BS Upper Control 1.5]
+			VAR Lower15 =
+			    [BS Lower Control 1.5]
+			VAR Lower25 =
+			    [BS Lower Control 2.5]
+			RETURN
+			IF (
+			    ISBLANK ( CurrentValue )
+			        || ISBLANK ( Avg3M )
+			        || ISBLANK ( Std3M )
+			        || Std3M = 0,
+			    0,
+			    SWITCH (
+			        TRUE (),
+			        CurrentValue > Upper25, 4,
+			        CurrentValue > Upper15, 3,
+			        CurrentValue < Lower25, 1,
+			        CurrentValue < Lower15, 2,
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 5ac95e62-021f-4bc5-a093-dad1e6385587
+
+	measure 'BS Variance Background Color' =
+			
+			SWITCH (
+			    [BS Variance Indicator],
+			    4, "#D73027",   -- strong increase
+			    3, "#FC8D59",   -- moderate increase
+			    2, "#91BFDB",   -- moderate decrease
+			    1, "#4575B4",   -- strong decrease
+			    "#FFFFFF"
+			)
+		lineageTag: 35ae359d-1ad9-4401-b7d8-4c2bd475de50
 
 	column Column1
 		dataType: string

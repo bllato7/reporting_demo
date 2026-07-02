@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "438845ed5e008851d3de",
   "position": {
-    "x": 80,
-    "y": 217.14285714285717,
-    "z": 7001,
-    "height": 200,
-    "width": 1148.5714285714287,
-    "tabOrder": 7001
+    "x": 80.243161094224916,
+    "y": 217.38601823708206,
+    "z": 7000,
+    "height": 160.48632218844983,
+    "width": 313.677811550152,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -131,23 +131,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6ec0b83926262aa8ad40",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measures (2)"
-              }
-            },
-            "Property": "Cash and Cash Equivalents"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

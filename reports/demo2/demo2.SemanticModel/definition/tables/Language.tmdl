@@ -1,0 +1,75 @@
+table Language
+	lineageTag: c33ef80e-203e-4bd7-a0ed-3afecfc94f50
+
+	measure 'Balance Sheet Title' =
+			
+			VAR SelectedLanguage =
+			    SELECTEDVALUE ( 'Language'[Language], "English" )
+			RETURN
+			    SWITCH (
+			        SelectedLanguage,
+			        "Polski", "Bilans",
+			        "English", "Balance Sheet",
+			        "Balance Sheet"
+			    )
+		lineageTag: 2de8a8f8-edc3-4048-893f-d654ce26337f
+
+	measure 'Language Title' =
+			
+			VAR SelectedLanguage =
+			    SELECTEDVALUE ( 'Language'[Language], "English" )
+			RETURN
+			    SWITCH (
+			        SelectedLanguage,
+			        "Polski", "Język",
+			        "English", "Language",
+			        "Język"
+			    )
+		lineageTag: 095abb4a-9803-44da-a312-fc0c6440857c
+
+	measure 'Company Name Title' =
+			
+			VAR SelectedLanguage =
+			    SELECTEDVALUE ( 'Language'[Language], "English" )
+			RETURN
+			    SWITCH (
+			        SelectedLanguage,
+			        "Polski", "Nazwa Spółki",
+			        "English", "Company Name",
+			        "Company Name"
+			    )
+		lineageTag: ce186420-88eb-4ef8-b6cf-43f025400917
+
+	measure 'Currency Title' =
+			
+			VAR SelectedLanguage =
+			    SELECTEDVALUE ( 'Language'[Language], "English" )
+			RETURN
+			    SWITCH (
+			        SelectedLanguage,
+			        "Polski", "Waluta",
+			        "English", "Currency",
+			        "Waluta"
+			    )
+		lineageTag: 8f00226e-0b40-4ea5-be3b-b8b2ce0704d9
+
+	column Language
+		dataType: string
+		lineageTag: 06d94516-d525-467f-8c93-7a4a13b9439c
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Language = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCsjPKc7OVIrViVZyzUvPySzOUIqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Language"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

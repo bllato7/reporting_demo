@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "1f957bf587dc80dea385",
   "position": {
-    "x": 100,
+    "x": 99.545454545454547,
     "y": 540,
     "z": 1000,
-    "height": 528.57142857142856,
-    "width": 1802.8571428571429,
+    "height": 516.81818181818187,
+    "width": 1804.0909090909092,
     "tabOrder": 0
   },
   "visual": {
@@ -121,42 +121,11 @@
                       "Entity": "Measures (2)"
                     }
                   },
-                  "Property": "Balance Sheet MoM Variance"
+                  "Property": "BS 3M Average"
                 }
               },
-              "queryRef": "Measures (2).Balance Sheet MoM Variance",
-              "nativeQueryRef": "MoM V.",
-              "displayName": "MoM V."
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures (2)"
-                    }
-                  },
-                  "Property": "BS - PY"
-                }
-              },
-              "queryRef": "Measures (2).Balance Sheet Previous Year",
-              "nativeQueryRef": "LY",
-              "displayName": "LY"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures (2)"
-                    }
-                  },
-                  "Property": "BS-YoY-%"
-                }
-              },
-              "queryRef": "Measures (2).BS-YoY-%",
-              "nativeQueryRef": "YoY%",
-              "displayName": "YoY%"
+              "queryRef": "Measures (2).BS 3M Average",
+              "nativeQueryRef": "BS 3M Average"
             }
           ]
         }
@@ -398,304 +367,18 @@
         },
         {
           "properties": {
-            "icon": {
-              "kind": "Icon",
-              "layout": {
-                "expr": {
-                  "Literal": {
-                    "Value": "'Before'"
-                  }
-                }
-              },
-              "verticalAlignment": {
-                "expr": {
-                  "Literal": {
-                    "Value": "'Top'"
-                  }
-                }
-              },
-              "value": {
-                "expr": {
-                  "Conditional": {
-                    "Cases": [
-                      {
-                        "Condition": {
-                          "Comparison": {
-                            "ComparisonKind": 2,
-                            "Left": {
-                              "SelectRef": {
-                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                              }
-                            },
-                            "Right": {
-                              "RangePercent": {
-                                "Min": {
-                                  "ScopedEval": {
-                                    "Expression": {
-                                      "Aggregation": {
-                                        "Expression": {
-                                          "ScopedEval": {
-                                            "Expression": {
-                                              "SelectRef": {
-                                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                              }
-                                            },
-                                            "Scope": [
-                                              {
-                                                "AllRolesRef": {}
-                                              }
-                                            ]
-                                          }
-                                        },
-                                        "Function": 3
-                                      }
-                                    },
-                                    "Scope": []
-                                  }
-                                },
-                                "Max": {
-                                  "ScopedEval": {
-                                    "Expression": {
-                                      "Aggregation": {
-                                        "Expression": {
-                                          "ScopedEval": {
-                                            "Expression": {
-                                              "SelectRef": {
-                                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                              }
-                                            },
-                                            "Scope": [
-                                              {
-                                                "AllRolesRef": {}
-                                              }
-                                            ]
-                                          }
-                                        },
-                                        "Function": 4
-                                      }
-                                    },
-                                    "Scope": []
-                                  }
-                                },
-                                "Percent": 0.67
-                              }
-                            }
-                          }
-                        },
-                        "Value": {
-                          "Literal": {
-                            "Value": "'CircleHigh'"
-                          }
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measures (2)"
                         }
                       },
-                      {
-                        "Condition": {
-                          "And": {
-                            "Left": {
-                              "Comparison": {
-                                "ComparisonKind": 2,
-                                "Left": {
-                                  "SelectRef": {
-                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                  }
-                                },
-                                "Right": {
-                                  "RangePercent": {
-                                    "Min": {
-                                      "ScopedEval": {
-                                        "Expression": {
-                                          "Aggregation": {
-                                            "Expression": {
-                                              "ScopedEval": {
-                                                "Expression": {
-                                                  "SelectRef": {
-                                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                                  }
-                                                },
-                                                "Scope": [
-                                                  {
-                                                    "AllRolesRef": {}
-                                                  }
-                                                ]
-                                              }
-                                            },
-                                            "Function": 3
-                                          }
-                                        },
-                                        "Scope": []
-                                      }
-                                    },
-                                    "Max": {
-                                      "ScopedEval": {
-                                        "Expression": {
-                                          "Aggregation": {
-                                            "Expression": {
-                                              "ScopedEval": {
-                                                "Expression": {
-                                                  "SelectRef": {
-                                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                                  }
-                                                },
-                                                "Scope": [
-                                                  {
-                                                    "AllRolesRef": {}
-                                                  }
-                                                ]
-                                              }
-                                            },
-                                            "Function": 4
-                                          }
-                                        },
-                                        "Scope": []
-                                      }
-                                    },
-                                    "Percent": 0.33
-                                  }
-                                }
-                              }
-                            },
-                            "Right": {
-                              "Comparison": {
-                                "ComparisonKind": 3,
-                                "Left": {
-                                  "SelectRef": {
-                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                  }
-                                },
-                                "Right": {
-                                  "RangePercent": {
-                                    "Min": {
-                                      "ScopedEval": {
-                                        "Expression": {
-                                          "Aggregation": {
-                                            "Expression": {
-                                              "ScopedEval": {
-                                                "Expression": {
-                                                  "SelectRef": {
-                                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                                  }
-                                                },
-                                                "Scope": [
-                                                  {
-                                                    "AllRolesRef": {}
-                                                  }
-                                                ]
-                                              }
-                                            },
-                                            "Function": 3
-                                          }
-                                        },
-                                        "Scope": []
-                                      }
-                                    },
-                                    "Max": {
-                                      "ScopedEval": {
-                                        "Expression": {
-                                          "Aggregation": {
-                                            "Expression": {
-                                              "ScopedEval": {
-                                                "Expression": {
-                                                  "SelectRef": {
-                                                    "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                                  }
-                                                },
-                                                "Scope": [
-                                                  {
-                                                    "AllRolesRef": {}
-                                                  }
-                                                ]
-                                              }
-                                            },
-                                            "Function": 4
-                                          }
-                                        },
-                                        "Scope": []
-                                      }
-                                    },
-                                    "Percent": 0.67
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "Value": {
-                          "Literal": {
-                            "Value": "'SignMedium'"
-                          }
-                        }
-                      },
-                      {
-                        "Condition": {
-                          "Comparison": {
-                            "ComparisonKind": 3,
-                            "Left": {
-                              "SelectRef": {
-                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                              }
-                            },
-                            "Right": {
-                              "RangePercent": {
-                                "Min": {
-                                  "ScopedEval": {
-                                    "Expression": {
-                                      "Aggregation": {
-                                        "Expression": {
-                                          "ScopedEval": {
-                                            "Expression": {
-                                              "SelectRef": {
-                                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                              }
-                                            },
-                                            "Scope": [
-                                              {
-                                                "AllRolesRef": {}
-                                              }
-                                            ]
-                                          }
-                                        },
-                                        "Function": 3
-                                      }
-                                    },
-                                    "Scope": []
-                                  }
-                                },
-                                "Max": {
-                                  "ScopedEval": {
-                                    "Expression": {
-                                      "Aggregation": {
-                                        "Expression": {
-                                          "ScopedEval": {
-                                            "Expression": {
-                                              "SelectRef": {
-                                                "ExpressionName": "Measures (2).Balance Sheet MoM Variance"
-                                              }
-                                            },
-                                            "Scope": [
-                                              {
-                                                "AllRolesRef": {}
-                                              }
-                                            ]
-                                          }
-                                        },
-                                        "Function": 4
-                                      }
-                                    },
-                                    "Scope": []
-                                  }
-                                },
-                                "Percent": 0.33
-                              }
-                            }
-                          }
-                        },
-                        "Value": {
-                          "Literal": {
-                            "Value": "'SignLow'"
-                          }
-                        }
-                      }
-                    ]
+                      "Property": "BS Variance Background Color"
+                    }
                   }
                 }
               }
@@ -709,7 +392,7 @@
                 }
               }
             ],
-            "metadata": "Measures (2).Balance Sheet MoM Variance"
+            "metadata": "Measures (2).BS - Selected Currency"
           }
         }
       ],
@@ -761,14 +444,6 @@
       "columnHeaders": [
         {
           "properties": {}
-        }
-      ],
-      "columnFormatting": [
-        {
-          "properties": {},
-          "selector": {
-            "metadata": "Measures (2).Balance Sheet MoM Variance"
-          }
         }
       ],
       "rowTotal": [

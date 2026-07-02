@@ -53,6 +53,23 @@ REVENUE_BY_CHANNEL = {
     4: ACCOUNT["revenue_b2b"],
 }
 
+PURCHASE_MULTIPLIER_BY_MONTH = {
+    "202502": 1.45,  # safety stock build-up before spring promotions
+    "202505": 0.55,  # supplier disruption starts to drain inventory
+    "202506": 0.35,  # visible inventory drop month
+    "202508": 1.85,  # replenishment after the disruption
+    "202511": 1.55,  # year-end seasonal stock build
+}
+
+INVENTORY_WRITE_DOWN_BY_MONTH = {
+    "202506": {1: 42000.0, 2: 52000.0},
+}
+
+FINANCED_CAPEX_BY_MONTH = {
+    "202503": {1: 155000.0, 2: 115000.0},
+    "202509": {1: 90000.0, 2: 70000.0},
+}
+
 
 def _date_key(date: pd.Timestamp) -> int:
     return int(date.strftime("%Y%m%d"))
@@ -219,8 +236,9 @@ def generate_general_ledger(
         )
         for month in months:
             month_end = month + pd.offsets.MonthEnd(0)
-            suffix = f"{company_key}-{month.strftime('%Y%m')}"
-            purchase = round(float(rng.uniform(45000, 95000)), 2)
+            month_id = month.strftime("%Y%m")
+            suffix = f"{company_key}-{month_id}"
+            purchase = round(float(rng.uniform(45000, 95000)) * PURCHASE_MULTIPLIER_BY_MONTH.get(month_id, 1.0), 2)
             payroll = round(float(rng.uniform(55000, 110000)), 2)
             opex_sales = round(float(rng.uniform(12000, 30000)), 2)
             opex_admin = round(float(rng.uniform(14000, 35000)), 2)
@@ -278,6 +296,22 @@ def generate_general_ledger(
                     [
                         _line(f"CAPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["fixed_machinery"], None, cur_key, cur, capex, 0, "Capex", f"CAPEX-{suffix}", "Production equipment investment"),
                         _line(f"CAPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, 0, capex, "Capex", f"CAPEX-{suffix}", "Cash paid for capex"),
+                    ]
+                )
+            inventory_write_down = INVENTORY_WRITE_DOWN_BY_MONTH.get(month_id, {}).get(company_key, 0.0)
+            if inventory_write_down:
+                builder.add_balanced_doc(
+                    [
+                        _line(f"INVADJ-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["quality"], builder.cost_center(company_key, "Production"), cur_key, cur, inventory_write_down, 0, "InventoryAdjustment", f"INVADJ-{suffix}", "Obsolete seasonal stock write-down"),
+                        _line(f"INVADJ-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["inventory_finished"], None, cur_key, cur, 0, inventory_write_down, "InventoryAdjustment", f"INVADJ-{suffix}", "Finished goods inventory write-down"),
+                    ]
+                )
+            financed_capex = FINANCED_CAPEX_BY_MONTH.get(month_id, {}).get(company_key, 0.0)
+            if financed_capex:
+                builder.add_balanced_doc(
+                    [
+                        _line(f"LOANCAPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["fixed_machinery"], None, cur_key, cur, financed_capex, 0, "FinancedCapex", f"LOANCAPEX-{suffix}", "New production line financed by bank loan"),
+                        _line(f"LOANCAPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["loans_long"], None, cur_key, cur, 0, financed_capex, "FinancedCapex", f"LOANCAPEX-{suffix}", "Long-term bank loan for production line"),
                     ]
                 )
     return {"FactGeneralLedger": pd.DataFrame(builder.rows), "BridgeGLToSalesDocument": pd.DataFrame(builder.bridge_rows)}
