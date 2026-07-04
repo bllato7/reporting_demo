@@ -70,6 +70,68 @@ FINANCED_CAPEX_BY_MONTH = {
     "202509": {1: 90000.0, 2: 70000.0},
 }
 
+COMPANY_PROFILES = {
+    1: {
+        "opening_cash": 420000.0,
+        "opening_petty": 4500.0,
+        "opening_raw": 85000.0,
+        "opening_finished": 150000.0,
+        "opening_machinery": 360000.0,
+        "opening_office": 28000.0,
+        "purchase_to_cogs": 0.92,
+        "production_to_cogs": 1.02,
+        "pay_supplier_ratio": 0.64,
+        "payroll_scale": 0.74,
+        "sales_opex_scale": 1.08,
+        "admin_opex_scale": 0.82,
+        "overhead_scale": 0.88,
+        "depreciation_scale": 0.78,
+        "interest_scale": 0.72,
+        "tax_scale": 0.72,
+        "random_capex_scale": 0.65,
+    },
+    2: {
+        "opening_cash": 230000.0,
+        "opening_petty": 7000.0,
+        "opening_raw": 145000.0,
+        "opening_finished": 240000.0,
+        "opening_machinery": 680000.0,
+        "opening_office": 65000.0,
+        "purchase_to_cogs": 1.10,
+        "production_to_cogs": 1.08,
+        "pay_supplier_ratio": 0.82,
+        "payroll_scale": 1.32,
+        "sales_opex_scale": 0.86,
+        "admin_opex_scale": 1.35,
+        "overhead_scale": 1.22,
+        "depreciation_scale": 1.32,
+        "interest_scale": 1.18,
+        "tax_scale": 1.15,
+        "random_capex_scale": 1.20,
+    },
+}
+
+MONTHLY_DEMAND_PATTERN = {
+    1: 0.86,
+    2: 0.92,
+    3: 1.05,
+    4: 1.12,
+    5: 1.22,
+    6: 1.08,
+    7: 0.88,
+    8: 0.94,
+    9: 1.18,
+    10: 1.28,
+    11: 1.36,
+    12: 1.52,
+}
+
+PL_ACCOUNTS = {
+    account
+    for key, account in ACCOUNT.items()
+    if key.startswith(("revenue_", "discounts", "cogs_", "freight", "marketing", "commissions", "rent", "it", "professional", "factory_", "maintenance", "quality", "depr_", "interest", "bank_fees", "tax_current"))
+}
+
 
 def _date_key(date: pd.Timestamp) -> int:
     return int(date.strftime("%Y%m%d"))
@@ -168,6 +230,8 @@ def generate_general_ledger(
     sales_docs = sales.groupby(["InvoiceNumber", "CompanyKey", "PlantKey", "CustomerKey", "SalesChannelKey", "CurrencyKey", "InvoiceDateKey"], as_index=False).agg(
         {"GrossSalesAmount": "sum", "DiscountAmount": "sum", "NetSalesAmount": "sum", "VATAmount": "sum", "COGSAmount": "sum"}
     )
+    sales_docs["InvoiceMonth"] = pd.to_datetime(sales_docs["InvoiceDateKey"].astype(str)).dt.to_period("M").dt.to_timestamp()
+    monthly_cogs = sales_docs.groupby(["CompanyKey", "InvoiceMonth"])["COGSAmount"].sum().to_dict()
 
     for inv in sales_docs.itertuples():
         company_key = int(inv.CompanyKey)
@@ -221,34 +285,49 @@ def generate_general_ledger(
 
     plant_by_company = {key: int(df.iloc[0].PlantKey) for key, df in plants.groupby("CompanyKey")}
     for company_key in [1, 2]:
+        profile = COMPANY_PROFILES[company_key]
         cur_key = int(currency_key_by_company[company_key])
         cur = currency_code[cur_key]
+        opening_assets = round(
+            profile["opening_cash"]
+            + profile["opening_petty"]
+            + profile["opening_raw"]
+            + profile["opening_finished"]
+            + profile["opening_machinery"]
+            + profile["opening_office"],
+            2,
+        )
         builder.add_balanced_doc(
             [
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, 275000, 0, "OpeningBalance", "OPEN", "Opening bank"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["cash_petty"], None, cur_key, cur, 5000, 0, "OpeningBalance", "OPEN", "Opening petty cash"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["inventory_raw"], None, cur_key, cur, 55000, 0, "OpeningBalance", "OPEN", "Opening raw materials"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["inventory_finished"], None, cur_key, cur, 90000, 0, "OpeningBalance", "OPEN", "Opening finished goods"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["fixed_machinery"], None, cur_key, cur, 420000, 0, "OpeningBalance", "OPEN", "Opening production machinery"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["fixed_office"], None, cur_key, cur, 30000, 0, "OpeningBalance", "OPEN", "Opening office equipment"),
-                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["equity"], None, cur_key, cur, 0, 875000, "OpeningBalance", "OPEN", "Opening equity"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, profile["opening_cash"], 0, "OpeningBalance", "OPEN", "Opening bank"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["cash_petty"], None, cur_key, cur, profile["opening_petty"], 0, "OpeningBalance", "OPEN", "Opening petty cash"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["inventory_raw"], None, cur_key, cur, profile["opening_raw"], 0, "OpeningBalance", "OPEN", "Opening raw materials"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["inventory_finished"], None, cur_key, cur, profile["opening_finished"], 0, "OpeningBalance", "OPEN", "Opening finished goods"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["fixed_machinery"], None, cur_key, cur, profile["opening_machinery"], 0, "OpeningBalance", "OPEN", "Opening production machinery"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["fixed_office"], None, cur_key, cur, profile["opening_office"], 0, "OpeningBalance", "OPEN", "Opening office equipment"),
+                _line("OPEN", months[0], company_key, plant_by_company[company_key], ACCOUNT["equity"], None, cur_key, cur, 0, opening_assets, "OpeningBalance", "OPEN", "Opening equity"),
             ]
         )
         for month in months:
             month_end = month + pd.offsets.MonthEnd(0)
             month_id = month.strftime("%Y%m")
             suffix = f"{company_key}-{month_id}"
-            purchase = round(float(rng.uniform(45000, 95000)) * PURCHASE_MULTIPLIER_BY_MONTH.get(month_id, 1.0), 2)
-            payroll = round(float(rng.uniform(55000, 110000)), 2)
-            opex_sales = round(float(rng.uniform(12000, 30000)), 2)
-            opex_admin = round(float(rng.uniform(14000, 35000)), 2)
-            overhead = round(float(rng.uniform(22000, 52000)), 2)
-            depreciation = round(float(rng.uniform(9000, 15000)), 2)
-            interest = round(float(rng.uniform(2500, 6200)), 2)
-            tax = round(float(rng.uniform(6000, 16000)), 2)
-            capex = round(float(rng.uniform(0, 45000)) if rng.random() < 0.35 else 0, 2)
+            demand_pattern = MONTHLY_DEMAND_PATTERN[int(month.month)]
+            company_monthly_cogs = float(monthly_cogs.get((company_key, month), 0.0))
+            purchase_base = max(float(rng.uniform(35000, 65000)), company_monthly_cogs * profile["purchase_to_cogs"])
+            purchase = round(purchase_base * demand_pattern * PURCHASE_MULTIPLIER_BY_MONTH.get(month_id, 1.0) * float(rng.uniform(0.92, 1.10)), 2)
+            production = round(company_monthly_cogs * profile["production_to_cogs"] * demand_pattern * float(rng.uniform(0.94, 1.08)), 2)
+            payroll = round(float(rng.uniform(55000, 110000)) * profile["payroll_scale"] * demand_pattern, 2)
+            opex_sales = round(float(rng.uniform(12000, 30000)) * profile["sales_opex_scale"] * demand_pattern, 2)
+            opex_admin = round(float(rng.uniform(14000, 35000)) * profile["admin_opex_scale"], 2)
+            overhead = round(float(rng.uniform(22000, 52000)) * profile["overhead_scale"] * demand_pattern, 2)
+            depreciation = round(float(rng.uniform(9000, 15000)) * profile["depreciation_scale"], 2)
+            interest = round(float(rng.uniform(2500, 6200)) * profile["interest_scale"], 2)
+            tax = round(float(rng.uniform(6000, 16000)) * profile["tax_scale"] * max(0.75, demand_pattern), 2)
+            capex = round(float(rng.uniform(0, 45000)) * profile["random_capex_scale"] if rng.random() < 0.35 else 0, 2)
             purchase_vat = round(purchase * (0.23 if company_key == 1 else 0.19), 2)
             supplier_liability = round(purchase + purchase_vat, 2)
+            supplier_payment = round(supplier_liability * profile["pay_supplier_ratio"], 2)
             sales_freight = round(opex_sales * 0.36, 2)
             sales_marketing = round(opex_sales * 0.44, 2)
             sales_commissions = round(opex_sales - sales_freight - sales_marketing, 2)
@@ -267,8 +346,10 @@ def generate_general_ledger(
                     _line(f"PUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["inventory_raw"], None, cur_key, cur, purchase, 0, "PurchaseInvoice", f"PUR-{suffix}", "Raw material and packaging purchase"),
                     _line(f"PUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["vat_input"], None, cur_key, cur, purchase_vat, 0, "PurchaseInvoice", f"PUR-{suffix}", "Input VAT"),
                     _line(f"PUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["ap_domestic"], None, cur_key, cur, 0, supplier_liability, "PurchaseInvoice", f"PUR-{suffix}", "Trade payable"),
-                    _line(f"PAYPUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["ap_domestic"], None, cur_key, cur, round(supplier_liability * 0.72, 2), 0, "SupplierPayment", f"PAYPUR-{suffix}", "Supplier payment"),
-                    _line(f"PAYPUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, 0, round(supplier_liability * 0.72, 2), "SupplierPayment", f"PAYPUR-{suffix}", "Cash paid to suppliers"),
+                    _line(f"PAYPUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["ap_domestic"], None, cur_key, cur, supplier_payment, 0, "SupplierPayment", f"PAYPUR-{suffix}", "Supplier payment"),
+                    _line(f"PAYPUR-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, 0, supplier_payment, "SupplierPayment", f"PAYPUR-{suffix}", "Cash paid to suppliers"),
+                    _line(f"PROD-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["inventory_finished"], None, cur_key, cur, production, 0, "ProductionReceipt", f"PROD-{suffix}", "Finished goods production receipt"),
+                    _line(f"PROD-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["inventory_raw"], None, cur_key, cur, 0, production, "ProductionReceipt", f"PROD-{suffix}", "Raw materials consumed in production"),
                     _line(f"PAYROLL-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["factory_payroll"], builder.cost_center(company_key, "Production"), cur_key, cur, payroll, 0, "Payroll", f"PAYROLL-{suffix}", "Factory payroll"),
                     _line(f"PAYROLL-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["cash_bank"], None, cur_key, cur, 0, payroll, "Payroll", f"PAYROLL-{suffix}", "Payroll cash payment"),
                     _line(f"OPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["freight"], builder.cost_center(company_key, "Sales"), cur_key, cur, sales_freight, 0, "Opex", f"OPEX-{suffix}", "Freight out"),
@@ -314,7 +395,85 @@ def generate_general_ledger(
                         _line(f"LOANCAPEX-{suffix}", month_end, company_key, plant_by_company[company_key], ACCOUNT["loans_long"], None, cur_key, cur, 0, financed_capex, "FinancedCapex", f"LOANCAPEX-{suffix}", "Long-term bank loan for production line"),
                     ]
                 )
+            _add_monthly_close(builder, month, month_end, company_key, plant_by_company[company_key], cur_key, cur)
     return {"FactGeneralLedger": pd.DataFrame(builder.rows), "BridgeGLToSalesDocument": pd.DataFrame(builder.bridge_rows)}
+
+
+def _add_monthly_close(
+    builder: LedgerBuilder,
+    month_start: pd.Timestamp,
+    month_end: pd.Timestamp,
+    company_key: int,
+    plant_key: int,
+    cur_key: int,
+    cur: str,
+) -> None:
+    month_start_key = _date_key(month_start)
+    month_end_key = _date_key(month_end)
+    pl_balances: dict[int, float] = {}
+    for row in builder.rows:
+        if int(row["CompanyKey"]) != company_key:
+            continue
+        if row["SourceDocumentType"] == "MonthlyClose":
+            continue
+        if int(row["GroupAccountKey"]) not in PL_ACCOUNTS:
+            continue
+        posting_date_key = int(row["PostingDateKey"])
+        if month_start_key <= posting_date_key <= month_end_key:
+            group_account = int(row["GroupAccountKey"])
+            pl_balances[group_account] = round(pl_balances.get(group_account, 0.0) + float(row["AmountLocal"]), 2)
+
+    close_lines = []
+    retained_amount = 0.0
+    suffix = f"{company_key}-{month_start.strftime('%Y%m')}"
+    for group_account, balance in sorted(pl_balances.items()):
+        if abs(balance) < 0.01:
+            continue
+        close_amount = round(-balance, 2)
+        retained_amount = round(retained_amount - close_amount, 2)
+        debit = close_amount if close_amount > 0 else 0
+        credit = -close_amount if close_amount < 0 else 0
+        close_lines.append(
+            _line(
+                f"CLOSE-{suffix}",
+                month_end,
+                company_key,
+                plant_key,
+                group_account,
+                None,
+                cur_key,
+                cur,
+                debit,
+                credit,
+                "MonthlyClose",
+                f"CLOSE-{suffix}",
+                "Monthly P&L close to retained earnings",
+            )
+        )
+
+    if not close_lines or abs(retained_amount) < 0.01:
+        return
+
+    retained_debit = retained_amount if retained_amount > 0 else 0
+    retained_credit = -retained_amount if retained_amount < 0 else 0
+    close_lines.append(
+        _line(
+            f"CLOSE-{suffix}",
+            month_end,
+            company_key,
+            plant_key,
+            ACCOUNT["retained"],
+            None,
+            cur_key,
+            cur,
+            retained_debit,
+            retained_credit,
+            "MonthlyClose",
+            f"CLOSE-{suffix}",
+            "Closed monthly result",
+        )
+    )
+    builder.add_balanced_doc(close_lines)
 
 
 def _line(doc_no, date, company_key, plant_key, group_account, cost_center_key, cur_key, cur, debit, credit, source_type, source_no, description):

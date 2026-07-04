@@ -48,6 +48,55 @@ GROUP_ACCOUNTS = [
 PL_ACCOUNT_KEYS = [key for key, _, statement, *_ in GROUP_ACCOUNTS if statement == "PL"]
 NON_POSTING_ACCOUNT_KEYS = {3190}
 
+LOCAL_ACCOUNT_NAMES = {
+    1: {
+        1000: "Rachunek bankowy",
+        1010: "Kasa",
+        1100: "Należności handlowe krajowe",
+        1110: "Należności handlowe eksportowe",
+        1200: "Zapasy surowców",
+        1210: "Zapasy wyrobów gotowych",
+        1500: "Maszyny produkcyjne",
+        1510: "Wyposażenie biurowe",
+        1590: "Umorzenie środków trwałych",
+        2000: "Zobowiązania handlowe krajowe",
+        2010: "Zobowiązania handlowe importowe",
+        2100: "VAT należny",
+        2110: "VAT naliczony",
+        2300: "Kredyty bankowe krótkoterminowe",
+        2310: "Kredyty bankowe długoterminowe",
+        3000: "Kapitał zakładowy",
+        3100: "Zyski zatrzymane",
+        4000: "Przychody ze sprzedaży detalicznej",
+        4010: "Przychody ze sprzedaży hurtowej",
+        4020: "Przychody ze sprzedaży online",
+        4030: "Przychody ze sprzedaży B2B",
+        4100: "Rabaty dla klientów",
+        5000: "Koszt składników sprzedanych produktów",
+        5010: "Koszt opakowań sprzedanych produktów",
+        5100: "Transport sprzedaży",
+        5110: "Kampanie marketingowe",
+        5120: "Prowizje sprzedażowe",
+        5200: "Czynsz biurowy",
+        5210: "IT i oprogramowanie",
+        5220: "Usługi profesjonalne",
+        5300: "Wynagrodzenia produkcji",
+        5310: "Media fabryczne",
+        5320: "Utrzymanie ruchu",
+        5330: "Kontrola jakości",
+        5400: "Amortyzacja maszyn",
+        5410: "Amortyzacja wyposażenia biurowego",
+        5500: "Odsetki od kredytów",
+        5510: "Opłaty bankowe",
+        5600: "Podatek dochodowy bieżący",
+    },
+    2: {
+        key: name
+        for key, name, *_ in GROUP_ACCOUNTS
+        if key not in NON_POSTING_ACCOUNT_KEYS
+    },
+}
+
 
 def generate_accounts() -> dict[str, pd.DataFrame]:
     group_rows = []
@@ -72,7 +121,6 @@ def generate_accounts() -> dict[str, pd.DataFrame]:
     bridge_rows = []
     local_key = 1
     local_prefix = {1: "PL", 2: "DE"}
-    local_name_suffix = {1: "statutory", 2: "statutory"}
     for company_key in [1, 2]:
         for key, name, *_ in GROUP_ACCOUNTS:
             if key in NON_POSTING_ACCOUNT_KEYS:
@@ -82,7 +130,7 @@ def generate_accounts() -> dict[str, pd.DataFrame]:
                     "LocalAccountKey": local_key,
                     "CompanyKey": company_key,
                     "LocalAccountCode": f"{local_prefix[company_key]}-{key}",
-                    "LocalAccountName": f"{name} {local_name_suffix[company_key]}",
+                    "LocalAccountName": LOCAL_ACCOUNT_NAMES[company_key].get(key, name),
                     "GroupAccountKey": key,
                 }
             )
