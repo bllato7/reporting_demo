@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e38e2c035c80591b4995",
+  "position": {
+    "x": 1355.3201970443349,
+    "y": 349.80295566502463,
+    "z": 7000,
+    "height": 151.62561576354679,
+    "width": 313.89162561576353,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LN_Amount"
+                    }
+                  },
+                  "Property": "LN_Amount"
+                }
+              },
+              "queryRef": "LN_Amount.LN_Amount",
+              "nativeQueryRef": "LN_Amount",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

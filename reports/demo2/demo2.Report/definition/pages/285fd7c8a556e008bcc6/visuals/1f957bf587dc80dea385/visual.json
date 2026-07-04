@@ -84,14 +84,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimAccountGroup"
+                      "Entity": "DimAccountLocal"
                     }
                   },
-                  "Property": "AccountLevel3"
+                  "Property": "LocalAccountName"
                 }
               },
-              "queryRef": "DimAccountGroup.AccountLevel3",
-              "nativeQueryRef": "AccountLevel3",
+              "queryRef": "DimAccountLocal.LocalAccountName",
+              "nativeQueryRef": "LocalAccountName",
               "active": true
             }
           ]
@@ -112,66 +112,9 @@
               "queryRef": "Measures (2).BS - Selected Currency",
               "nativeQueryRef": "Amount",
               "displayName": "Amount"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures (2)"
-                    }
-                  },
-                  "Property": "BS 3M Average"
-                }
-              },
-              "queryRef": "Measures (2).BS 3M Average",
-              "nativeQueryRef": "BS 3M Average"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "DimAccountGroup"
-                  }
-                },
-                "Property": "AccountLevel1"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "DimAccountGroup"
-                  }
-                },
-                "Property": "AccountLevel2"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "DimAccountGroup"
-                  }
-                },
-                "Property": "AccountLevel3"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "expansionStates": [
@@ -184,6 +127,7 @@
             "queryRefs": [
               "DimAccountGroup.AccountLevel1"
             ],
+            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -219,7 +163,7 @@
           },
           {
             "queryRefs": [
-              "DimAccountGroup.AccountLevel3"
+              "DimAccountLocal.LocalAccountName"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -235,6 +179,7 @@
                   }
                 }
               ],
+              "isToggled": true,
               "children": [
                 {
                   "identityValues": [
@@ -266,6 +211,7 @@
                   }
                 }
               ],
+              "isToggled": true,
               "children": [
                 {
                   "identityValues": [
@@ -282,6 +228,16 @@
                     {
                       "Literal": {
                         "Value": "'Equity'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                },
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Non-current Liabilities'"
                       }
                     }
                   ],
@@ -393,19 +349,6 @@
               }
             ],
             "metadata": "Measures (2).BS - Selected Currency"
-          }
-        },
-        {
-          "properties": {},
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Measures (2).BS 3M Average"
           }
         }
       ],

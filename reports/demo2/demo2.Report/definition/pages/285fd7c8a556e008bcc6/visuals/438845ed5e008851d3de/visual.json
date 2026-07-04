@@ -10,7 +10,7 @@
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,11 @@
                       "Entity": "DimAccountGroup"
                     }
                   },
-                  "Property": "AccountLevel1"
+                  "Property": "AccountLevel3"
                 }
               },
-              "queryRef": "DimAccountGroup.AccountLevel1",
-              "nativeQueryRef": "AccountLevel1"
+              "queryRef": "DimAccountGroup.AccountLevel3",
+              "nativeQueryRef": "AccountLevel3"
             }
           ]
         },
@@ -60,11 +60,11 @@
                       "Entity": "Measures (2)"
                     }
                   },
-                  "Property": "Balance Sheet Amount"
+                  "Property": "Balance Sheet Chart Amount"
                 }
               },
-              "queryRef": "Measures (2).Balance Sheet Amount",
-              "nativeQueryRef": "Balance Sheet Amount"
+              "queryRef": "Measures (2).Balance Sheet Chart Amount",
+              "nativeQueryRef": "Balance Sheet Chart Amount"
             }
           ]
         }
@@ -79,7 +79,7 @@
                     "Entity": "Measures (2)"
                   }
                 },
-                "Property": "Balance Sheet Amount"
+                "Property": "Balance Sheet Chart Amount"
               }
             },
             "direction": "Descending"
@@ -193,5 +193,63 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e9dbd933e33a8b390898",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAccountGroup"
+              }
+            },
+            "Property": "AccountLevel1"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimAccountGroup",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "AccountLevel1"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Assets'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

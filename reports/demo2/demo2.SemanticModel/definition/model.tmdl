@@ -40,6 +40,7 @@ ref table DateTableTemplate_950d1c95-3135-4199-84a2-2f47bac436ce
 ref table LocalDateTable_26a6202b-0311-41d3-ab7c-bc9f1930c8d3
 ref table LN_Amount
 ref table Language
+ref table 'P&L Measures'
 
 ref cultureInfo en-US
 

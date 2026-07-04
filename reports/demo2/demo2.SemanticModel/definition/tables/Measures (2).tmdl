@@ -403,6 +403,22 @@ table 'Measures (2)'
 			)
 		lineageTag: 35ae359d-1ad9-4401-b7d8-4c2bd475de50
 
+	measure 'Balance Sheet Chart Amount' =
+			
+			VAR Amount =
+			    [Balance Sheet Amount]
+			VAR Level1 =
+			    SELECTEDVALUE ( DimAccountGroup[AccountLevel1] )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    Level1 = "Equity and Liabilities", - Amount,
+			    Amount
+			)
+		lineageTag: d95ba945-4375-4684-9f63-ec4b624303b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Column1
 		dataType: string
 		lineageTag: e8ae599a-4876-4353-958c-7723b6e7d1b5

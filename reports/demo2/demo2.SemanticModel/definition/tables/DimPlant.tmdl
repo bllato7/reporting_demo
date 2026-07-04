@@ -5,7 +5,7 @@ table DimPlant
 		dataType: int64
 		formatString: 0
 		lineageTag: 876cf52f-a50e-4a95-8ab3-d467b55845b8
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: PlantKey
 
 		annotation SummarizationSetBy = Automatic
@@ -38,7 +38,7 @@ table DimPlant
 		dataType: int64
 		formatString: 0
 		lineageTag: 75c9c829-4b7f-4936-ad0f-b780226b8a36
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CountryKey
 
 		annotation SummarizationSetBy = Automatic

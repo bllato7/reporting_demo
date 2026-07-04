@@ -78,7 +78,7 @@ table DimAccountGroup
 		dataType: int64
 		formatString: 0
 		lineageTag: 453548d2-b177-421e-956a-276a9616de60
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: AccountSortOrder
 
 		annotation SummarizationSetBy = Automatic

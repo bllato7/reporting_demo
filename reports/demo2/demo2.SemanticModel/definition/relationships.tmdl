@@ -15,10 +15,20 @@ relationship 3879fd6a-27f9-350f-2c9a-0351891b6dc5
 	fromColumn: FactGeneralLedger.CompanyKey
 	toColumn: DimCompany.CompanyKey
 
-relationship 87302f1e-14d8-0851-ff90-7cc844d09006
-	isActive: false
+relationship 3789e41f-9146-a24e-3673-c8726f3f7460
 	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: Language.Language
-	toColumn: LN_Amount.LN_Amount
+	fromColumn: DimAccountLocal.GroupAccountKey
+	toColumn: DimAccountGroup.GroupAccountKey
+
+relationship 81c6038e-8186-8da9-8d4b-6cd9a157b354
+	fromColumn: DimAccountLocal.CompanyKey
+	toColumn: Language.LanguageKey
+
+relationship a6025fc4-7e9f-538e-a358-23ce3d0972f2
+	fromColumn: FactGeneralLedger.CostCenterKey
+	toColumn: DimCostCenter.CostCenterKey
+
+relationship 144af84d-dd10-0895-aaaa-ef8ca07d9035
+	fromColumn: FactGeneralLedger.PlantKey
+	toColumn: DimPlant.PlantKey
 

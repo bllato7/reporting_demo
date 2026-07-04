@@ -55,9 +55,17 @@ table Language
 
 	column Language
 		dataType: string
-		lineageTag: 06d94516-d525-467f-8c93-7a4a13b9439c
+		lineageTag: 9edc6325-4c8e-4b67-b1ca-c2911a2eeac3
 		summarizeBy: none
 		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column LanguageKey
+		dataType: string
+		lineageTag: f23049d3-10d0-4185-b168-604515343b7b
+		summarizeBy: none
+		sourceColumn: LanguageKey
 
 		annotation SummarizationSetBy = Automatic
 
@@ -65,11 +73,12 @@ table Language
 		mode: import
 		source =
 				let
-				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCsjPKc7OVIrViVZyzUvPySzOUIqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
-				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Language"}})
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCsjPKc7OVNJRMlSK1YlWcs1Lz8kszgDyjZRiYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Language = _t, LanguageKey = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Language", type text}})
 				in
-				    #"Renamed Columns"
+				    #"Changed Type"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

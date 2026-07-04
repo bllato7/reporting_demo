@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 2501,
-        "y": 341
+        "x": 372.82502837597968,
+        "y": 275.60510470855911
       },
       "nodes": [
         {
@@ -101,8 +101,8 @@
         },
         {
           "location": {
-            "x": 980.04673181627061,
-            "y": 986.06358721248307
+            "x": 1020.1833975505268,
+            "y": 1119.8524729933372
           },
           "nodeIndex": "DimCostCenter",
           "nodeLineageTag": "cb440b66-e2ce-4aab-a1b9-a2c9b8235594",
@@ -334,20 +334,32 @@
         },
         {
           "location": {
-            "x": 2919.595275245942,
-            "y": 826.33069629812167
+            "x": 1874.3742852459432,
+            "y": 895.42157529812152
           },
           "nodeIndex": "Language",
           "nodeLineageTag": "c33ef80e-203e-4bd7-a0ed-3afecfc94f50",
           "size": {
-            "height": 104,
-            "width": 234
+            "height": 333.62936599999978,
+            "width": 248
           },
           "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 3365.595275245942,
+            "y": 639.77967966681877
+          },
+          "nodeIndex": "P&L Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 112.11693641406046,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

@@ -58,7 +58,7 @@ table FactGeneralLedger
 		dataType: int64
 		formatString: 0
 		lineageTag: 40f1198b-5fdb-4b8c-92a5-76ba7a56230d
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: PlantKey
 
 		annotation SummarizationSetBy = Automatic
@@ -85,7 +85,7 @@ table FactGeneralLedger
 		dataType: int64
 		formatString: 0
 		lineageTag: 819a1cd2-a57b-4a57-a51e-648db70388e2
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CostCenterKey
 
 		annotation SummarizationSetBy = Automatic
