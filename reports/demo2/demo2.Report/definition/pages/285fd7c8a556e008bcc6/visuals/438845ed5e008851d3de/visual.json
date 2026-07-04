@@ -2,18 +2,55 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "438845ed5e008851d3de",
   "position": {
-    "x": 80.243161094224916,
-    "y": 217.38601823708206,
+    "x": 99.411764705882362,
+    "y": 188.82352941176472,
     "z": 7000,
-    "height": 160.48632218844983,
-    "width": 313.677811550152,
+    "height": 321.76470588235293,
+    "width": 901.76470588235293,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Data": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "YearMonth"
+                }
+              },
+              "queryRef": "DimDate.YearMonth",
+              "nativeQueryRef": "YearMonth",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAccountGroup"
+                    }
+                  },
+                  "Property": "AccountLevel1"
+                }
+              },
+              "queryRef": "DimAccountGroup.AccountLevel1",
+              "nativeQueryRef": "AccountLevel1"
+            }
+          ]
+        },
+        "Y": {
           "projections": [
             {
               "field": {
@@ -23,11 +60,11 @@
                       "Entity": "Measures (2)"
                     }
                   },
-                  "Property": "Cash and Cash Equivalents"
+                  "Property": "Balance Sheet Amount"
                 }
               },
-              "queryRef": "Measures (2).Cash and Cash Equivalents",
-              "nativeQueryRef": "Cash and Cash Equivalents"
+              "queryRef": "Measures (2).Balance Sheet Amount",
+              "nativeQueryRef": "Balance Sheet Amount"
             }
           ]
         }
@@ -42,7 +79,7 @@
                     "Entity": "Measures (2)"
                   }
                 },
-                "Property": "Cash and Cash Equivalents"
+                "Property": "Balance Sheet Amount"
               }
             },
             "direction": "Descending"
@@ -52,23 +89,52 @@
       }
     },
     "objects": {
-      "accentBar": [
+      "labels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
-      "cardImage": [
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#712746'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "dropShadow": [
         {
           "properties": {
             "show": {
@@ -78,54 +144,50 @@
                 }
               }
             },
-            "imageType": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'imageUrl'"
+                  "Value": "true"
                 }
               }
             },
-            "addBackground": {
+            "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "9D"
                 }
               }
-            }
-          },
-          "selector": {
-            "metadata": "Measures (2).Cash and Cash Equivalents"
-          }
-        },
-        {
-          "properties": {
-            "imageUrl": {
-              "expr": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DimDate"
-                        }
-                      },
-                      "Property": "YearMonth"
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
-                  },
-                  "Function": 3
+                  }
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "Measures (2).Cash and Cash Equivalents"
           }
         }
       ]
