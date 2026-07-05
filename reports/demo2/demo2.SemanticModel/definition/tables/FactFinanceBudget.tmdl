@@ -14,7 +14,7 @@ table FactFinanceBudget
 		dataType: int64
 		formatString: 0
 		lineageTag: b6d5e32a-717c-402e-bf00-be048675038c
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: MonthStartDateKey
 
 		annotation SummarizationSetBy = Automatic
@@ -23,7 +23,7 @@ table FactFinanceBudget
 		dataType: int64
 		formatString: 0
 		lineageTag: 8e8c9038-055f-4b04-a0ba-3ea65254be4d
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: CompanyKey
 
 		annotation SummarizationSetBy = Automatic
@@ -50,7 +50,7 @@ table FactFinanceBudget
 		dataType: int64
 		formatString: 0
 		lineageTag: f7a6e938-1cfb-430a-a257-affea88847c0
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: ScenarioKey
 
 		annotation SummarizationSetBy = Automatic

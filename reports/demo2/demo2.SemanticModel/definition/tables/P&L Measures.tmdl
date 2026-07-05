@@ -233,6 +233,235 @@ table 'P&L Measures'
 			"Profit & Loss"
 		lineageTag: c68360ca-2dc8-47bd-ad8a-44f6cb427fab
 
+	measure 'P&L 3M Average' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR HistoryMonths =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( ALL ( DimDate ), DimDate[YearMonth] ),
+			            "MonthStart", CALCULATE ( MIN ( DimDate[Date] ) ),
+			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
+			        ),
+			        [MonthEnd] < CurrentMonthEnd
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			    )
+			RETURN
+			AVERAGEX (
+			    HistoryMonths,
+			    VAR MonthStartDate = [MonthStart]
+			    VAR MonthEndDate = [MonthEnd]
+			    RETURN
+			        CALCULATE (
+			            [P&L Display Amount],
+			            REMOVEFILTERS ( DimDate ),
+			            DATESBETWEEN ( DimDate[Date], MonthStartDate, MonthEndDate )
+			        )
+			)
+		lineageTag: 848b1763-c8d6-42df-8c6c-f4e9b7f208d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L 3M StdDev' =
+			
+			VAR CurrentMonthEnd =
+			    EOMONTH ( MAX ( DimDate[Date] ), 0 )
+			VAR HistoryMonths =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( ALL ( DimDate ), DimDate[YearMonth] ),
+			            "MonthStart", CALCULATE ( MIN ( DimDate[Date] ) ),
+			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
+			        ),
+			        [MonthEnd] < CurrentMonthEnd
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			    )
+			RETURN
+			STDEVX.S (
+			    HistoryMonths,
+			    VAR MonthStartDate = [MonthStart]
+			    VAR MonthEndDate = [MonthEnd]
+			    RETURN
+			        CALCULATE (
+			            [P&L Display Amount],
+			            REMOVEFILTERS ( DimDate ),
+			            DATESBETWEEN ( DimDate[Date], MonthStartDate, MonthEndDate )
+			        )
+			)
+		lineageTag: b5e8aeb0-0fde-477a-a861-846127bd11e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Upper Control 1.5' =
+			
+			[P&L 3M Average] + 1.5 * [P&L 3M StdDev]
+		lineageTag: cb338622-ffbf-4dfe-bb45-422179d1ef8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Upper Control 2.5' =
+			
+			[P&L 3M Average] + 2.5 * [P&L 3M StdDev]
+		lineageTag: 825bac60-182a-434e-96e5-7c48621a357f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Lower Control 1.5' =
+			
+			[P&L 3M Average] - 1.5 * [P&L 3M StdDev]
+		lineageTag: 7344e8e9-3547-4464-b3aa-ec9b4337044f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Lower Control 2.5' =
+			
+			[P&L 3M Average] - 2.5 * [P&L 3M StdDev]
+		lineageTag: abfff249-fb5d-450a-a18f-459a5bd69324
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Variance Indicator' =
+			
+			VAR CurrentValue =
+			    [P&L Display Amount]
+			VAR Avg3M =
+			    [P&L 3M Average]
+			VAR Std3M =
+			    [P&L 3M StdDev]
+			VAR Direction =
+			    [P&L Variance Direction]
+			VAR Upper25 =
+			    Avg3M + 2.5 * Std3M
+			VAR Upper15 =
+			    Avg3M + 1.5 * Std3M
+			VAR Lower15 =
+			    Avg3M - 1.5 * Std3M
+			VAR Lower25 =
+			    Avg3M - 2.5 * Std3M
+			VAR RawSignal =
+			    SWITCH (
+			        TRUE (),
+			        CurrentValue > Upper25, 2,
+			        CurrentValue > Upper15, 1,
+			        CurrentValue < Lower25, -2,
+			        CurrentValue < Lower15, -1,
+			        0
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentValue )
+			        || ISBLANK ( Avg3M )
+			        || ISBLANK ( Std3M )
+			        || Std3M = 0,
+			    0,
+			    RawSignal * Direction
+			)
+		formatString: 0
+		lineageTag: 41596e31-15db-4013-a0e2-00c246b0d5c9
+
+	measure 'P&L Variance Background Color' =
+			
+			SWITCH (
+			    [P&L Variance Indicator],
+			    2, "#1A9850",   -- strong favorable
+			    1, "#91CF60",   -- moderate favorable
+			    -1, "#FDAE61",  -- moderate unfavorable
+			    -2, "#D73027",  -- strong unfavorable
+			    "#FFFFFF"
+			)
+		lineageTag: 0e0b8ecf-dc50-45ce-ac90-8579ce1d0bf0
+
+	measure 'P&L Variance Direction' =
+			
+			VAR RevenueAmount =
+			    CALCULATE (
+			        ABS ( [P&L Display Amount] ),
+			        KEEPFILTERS ( DimAccountGroup[AccountType] = "REVENUE" )
+			    )
+			VAR ExpenseAmount =
+			    CALCULATE (
+			        ABS ( [P&L Display Amount] ),
+			        KEEPFILTERS ( DimAccountGroup[AccountType] = "EXPENSE" )
+			    )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    RevenueAmount > 0 && ExpenseAmount = 0, 1,
+			    ExpenseAmount > 0 && RevenueAmount = 0, -1,
+			    RevenueAmount >= ExpenseAmount, 1,
+			    -1
+			)
+		formatString: 0
+		lineageTag: d3c57475-8e3d-49ff-b168-82dfcc0c4bbc
+
+	measure 'P&L Budget Amount Local' =
+			
+			CALCULATE (
+			    SUM ( FactFinanceBudget[BudgetAmountLocal] ),
+			    FactFinanceBudget[ScenarioName] = "Budget"
+			)
+		lineageTag: b2f5b4bc-847c-4bd1-bb8c-169ffca966ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Budget Display Amount' =
+			
+			VAR Amount =
+			    [P&L Budget Amount Local]
+			VAR AccountType =
+			    SELECTEDVALUE ( DimAccountGroup[AccountType] )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    AccountType = "REVENUE", - Amount,
+			    Amount
+			)
+		lineageTag: 5178bd54-69ff-493b-9200-281ace185eb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Budget Attainment %' =
+			
+			VAR ActualAmount =
+			    ABS ( [P&L Display Amount] )
+			VAR BudgetAmount =
+			    ABS ( [P&L Budget Display Amount] )
+			RETURN
+			DIVIDE ( ActualAmount, BudgetAmount )
+		lineageTag: f03a8473-7b7d-482d-89c8-642a462b7dcb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P&L Budget Icon' =
+			
+			VAR Attainment =
+			    [P&L Budget Attainment %]
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Attainment ), BLANK (),
+			    Attainment >= 0.90, 2,
+			    Attainment >= 0.70, 1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 4197ca80-9b9c-491e-a503-44a81b69866d
+
+	measure 'P&L Budget Icon Symbol' =
+			
+			VAR Attainment =
+			    [P&L Budget Attainment %]
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Attainment ), BLANK (),
+			    Attainment >= 0.90, "●",
+			    Attainment >= 0.70, "●",
+			    "●"
+			)
+		lineageTag: 08065563-bc7a-46f1-b862-f4bc75ddf15c
+
 	column Value
 		formatString: 0
 		lineageTag: 94892df5-39e6-4d10-b269-bc0385fee3b1

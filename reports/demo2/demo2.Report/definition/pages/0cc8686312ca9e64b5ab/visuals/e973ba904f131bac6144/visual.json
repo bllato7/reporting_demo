@@ -4,10 +4,10 @@
   "position": {
     "x": 1052.8571428571429,
     "y": 84.285714285714292,
-    "z": 14004,
+    "z": 13000,
     "height": 67.142857142857153,
     "width": 207.14285714285717,
-    "tabOrder": 14004
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
@@ -84,26 +84,6 @@
         ],
         "root": {
           "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Production'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Administration'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
             {
               "identityValues": [
                 {

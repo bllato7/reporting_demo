@@ -72,7 +72,7 @@ table DimDate
 		dataType: int64
 		formatString: 0
 		lineageTag: 8ccba532-4edb-4ccd-95d5-7c1ac463a7d0
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: MonthStartDateKey
 
 		annotation SummarizationSetBy = Automatic

@@ -1,0 +1,70 @@
+table DimMonth
+	lineageTag: 421325d5-3a7d-4fb9-9624-3353ce816c97
+
+	column MonthStartDateKey
+		formatString: 0
+		lineageTag: 28abc4ef-c9d0-4228-8f15-f0ed08a485ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[MonthStartDateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 1527bfeb-8ce5-4623-b710-83438bc4ed5f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: be9b26bf-8d04-4153-8bad-c11e36a69108
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		formatString: 0
+		lineageTag: 2acbe7d1-1f03-4197-8ede-aa11d874e75c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[MonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: 7d17027b-0ab2-4bf4-a85d-7e54a4932fdf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: 1632ecdf-972d-4eaa-b5c0-a22da560113a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[YearMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMonth = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE (
+				    DimDate,
+				    DimDate[MonthStartDateKey],
+				    DimDate[Year],
+				    DimDate[Quarter],
+				    DimDate[MonthNumber],
+				    DimDate[MonthName],
+				    DimDate[YearMonth]
+				)
+
+	annotation PBI_Id = 3bae2814b0634b62a35baf72d109ece5
+

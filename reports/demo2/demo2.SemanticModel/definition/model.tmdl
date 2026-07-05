@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 
-annotation PBI_QueryOrder = ["DimDate","BridgeAccountToStatementLine","BridgeGLToSalesDocument","BridgeLocalToGroupAccount","DimAccountGroup","DimAccountLocal","DimCompany","DimCostCenter","DimCountry","DimCurrency","DimCustomer","DimFinancialStatementLine","DimLanguage","DimPlant","DimProduct","DimProductCategory","DimSalesChannel","DimTranslation","FactExchangeRate","FactFinanceBudget","FactGeneralLedger","FactSalesInvoice","Measures (2)","Language"]
+annotation PBI_QueryOrder = ["DimDate","BridgeAccountToStatementLine","BridgeGLToSalesDocument","BridgeLocalToGroupAccount","DimAccountGroup","DimAccountLocal","DimCompany","DimCostCenter","DimCountry","DimCurrency","DimCustomer","DimFinancialStatementLine","DimLanguage","DimPlant","DimProduct","DimProductCategory","DimSalesChannel","DimTranslation","FactExchangeRate","FactFinanceBudget","FactGeneralLedger","FactSalesInvoice","Measures (2)","Language","DimScenario"]
 
 ref table DimDate
 ref table BridgeAccountToStatementLine
@@ -41,6 +41,8 @@ ref table LocalDateTable_26a6202b-0311-41d3-ab7c-bc9f1930c8d3
 ref table LN_Amount
 ref table Language
 ref table 'P&L Measures'
+ref table DimScenario
+ref table DimMonth
 
 ref cultureInfo en-US
 

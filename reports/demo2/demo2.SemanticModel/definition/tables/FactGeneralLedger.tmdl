@@ -111,7 +111,7 @@ table FactGeneralLedger
 		dataType: int64
 		formatString: 0
 		lineageTag: e6fbcd13-5b50-47e0-9a42-13a9a12fe012
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: ScenarioKey
 
 		annotation SummarizationSetBy = Automatic

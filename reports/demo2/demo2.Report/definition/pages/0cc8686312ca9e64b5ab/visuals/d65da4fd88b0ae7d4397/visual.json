@@ -44,6 +44,21 @@
               "queryRef": "DimDate.YearMonth",
               "nativeQueryRef": "YearMonth",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMonth"
+                    }
+                  },
+                  "Property": "YearMonth"
+                }
+              },
+              "queryRef": "DimMonth.YearMonth",
+              "nativeQueryRef": "YearMonth1",
+              "active": false
             }
           ]
         },
@@ -127,21 +142,6 @@
               "queryRef": "P&L Measures.P&L MoM Variance",
               "nativeQueryRef": "MoM Variance",
               "displayName": "MoM Variance"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "P&L Measures"
-                    }
-                  },
-                  "Property": "P&L MoM Variance %"
-                }
-              },
-              "queryRef": "P&L Measures.P&L MoM Variance %",
-              "nativeQueryRef": "MoM Variance %",
-              "displayName": "MoM Variance %"
             }
           ]
         }
@@ -326,7 +326,6 @@
                   }
                 }
               ],
-              "isToggled": true,
               "children": [
                 {
                   "identityValues": [
@@ -380,18 +379,7 @@
                   }
                 }
               ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Depreciation'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                }
-              ]
+              "isToggled": true
             },
             {
               "identityValues": [
@@ -418,6 +406,49 @@
                     {
                       "Literal": {
                         "Value": "'Interest'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Tax'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Income Tax'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Production Costs'"
+                  }
+                }
+              ],
+              "isToggled": true,
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Production Overhead'"
                       }
                     }
                   ],
@@ -478,6 +509,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "rowSubtotalsPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
             }
           }
         }
@@ -531,6 +569,197 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "P&L Measures"
+                        }
+                      },
+                      "Property": "P&L Variance Background Color"
+                    }
+                  }
+                }
+              }
+            },
+            "icon": {
+              "kind": "Icon",
+              "layout": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Before'"
+                  }
+                }
+              },
+              "verticalAlignment": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Top'"
+                  }
+                }
+              },
+              "value": {
+                "expr": {
+                  "Conditional": {
+                    "Cases": [
+                      {
+                        "Condition": {
+                          "And": {
+                            "Left": {
+                              "Comparison": {
+                                "ComparisonKind": 2,
+                                "Left": {
+                                  "Measure": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "P&L Measures"
+                                      }
+                                    },
+                                    "Property": "P&L Budget Icon"
+                                  }
+                                },
+                                "Right": {
+                                  "RangePercent": {
+                                    "Min": {
+                                      "ScopedEval": {
+                                        "Expression": {
+                                          "Aggregation": {
+                                            "Expression": {
+                                              "ScopedEval": {
+                                                "Expression": {
+                                                  "Measure": {
+                                                    "Expression": {
+                                                      "SourceRef": {
+                                                        "Entity": "P&L Measures"
+                                                      }
+                                                    },
+                                                    "Property": "P&L Budget Icon"
+                                                  }
+                                                },
+                                                "Scope": [
+                                                  {
+                                                    "AllRolesRef": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "Function": 3
+                                          }
+                                        },
+                                        "Scope": []
+                                      }
+                                    },
+                                    "Max": {
+                                      "ScopedEval": {
+                                        "Expression": {
+                                          "Aggregation": {
+                                            "Expression": {
+                                              "ScopedEval": {
+                                                "Expression": {
+                                                  "Measure": {
+                                                    "Expression": {
+                                                      "SourceRef": {
+                                                        "Entity": "P&L Measures"
+                                                      }
+                                                    },
+                                                    "Property": "P&L Budget Icon"
+                                                  }
+                                                },
+                                                "Scope": [
+                                                  {
+                                                    "AllRolesRef": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "Function": 4
+                                          }
+                                        },
+                                        "Scope": []
+                                      }
+                                    },
+                                    "Percent": 0.01
+                                  }
+                                }
+                              }
+                            },
+                            "Right": {
+                              "Comparison": {
+                                "ComparisonKind": 3,
+                                "Left": {
+                                  "Measure": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "P&L Measures"
+                                      }
+                                    },
+                                    "Property": "P&L Budget Icon"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "2D"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Value": {
+                          "Literal": {
+                            "Value": "'SignMedium'"
+                          }
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Comparison": {
+                            "ComparisonKind": 3,
+                            "Left": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "P&L Measures"
+                                  }
+                                },
+                                "Property": "P&L Budget Icon"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "1D"
+                              }
+                            }
+                          }
+                        },
+                        "Value": {
+                          "Literal": {
+                            "Value": "'SignLow'"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "P&L Measures.P&L Display Amount"
           }
         }
       ],
@@ -721,118 +950,6 @@
           ]
         },
         "howCreated": "Drill"
-      },
-      {
-        "name": "d647ac06b7715928c9d1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "dd4e2726852d006c3dc1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "YearMonth"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f90c4dc8e11d6510d814",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimAccountGroup"
-              }
-            },
-            "Property": "AccountLevel2"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "91d858ca97f9280b2af9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimAccountGroup"
-              }
-            },
-            "Property": "AccountLevel3"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "30e1c2f9ca50bc037bdc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimAccountGroup"
-              }
-            },
-            "Property": "GroupAccountName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "9af085aa4fb0cf01643a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "P&L Measures"
-              }
-            },
-            "Property": "P&L Display Amount"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2e0c9738a607fdad5fb3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "P&L Measures"
-              }
-            },
-            "Property": "P&L MoM Variance"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3bb6519ae3a16a4cfb97",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "P&L Measures"
-              }
-            },
-            "Property": "P&L MoM Variance %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

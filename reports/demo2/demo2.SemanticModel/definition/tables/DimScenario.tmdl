@@ -1,0 +1,50 @@
+table DimScenario
+	lineageTag: 99f0b6e1-cb59-44e6-994c-779c28e382ed
+
+	column ScenarioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d841f1be-8f11-4198-a4fc-9cfbf1dcbc51
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioCode
+		dataType: string
+		lineageTag: 92df7bda-a203-425f-b405-03c622143013
+		summarizeBy: none
+		sourceColumn: ScenarioCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioName
+		dataType: string
+		lineageTag: 44732cca-dd34-443f-96fc-4245fa020a84
+		summarizeBy: none
+		sourceColumn: ScenarioName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TranslationKey
+		dataType: string
+		lineageTag: 80ab8d3c-2471-4edd-bc11-905d665953cf
+		summarizeBy: none
+		sourceColumn: TranslationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimScenario = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost,11433"),
+				    ChocoDemo = Source{[Name="ChocoDemo"]}[Data],
+				    dbo_DimScenario = ChocoDemo{[Schema="dbo",Item="DimScenario"]}[Data]
+				in
+				    dbo_DimScenario
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

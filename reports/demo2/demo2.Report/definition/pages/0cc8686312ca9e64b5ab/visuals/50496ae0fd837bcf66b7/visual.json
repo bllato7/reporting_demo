@@ -4,10 +4,10 @@
   "position": {
     "x": 600,
     "y": 185.71428571428572,
-    "z": 14001,
+    "z": 10000,
     "height": 120.00000000000001,
     "width": 211.42857142857144,
-    "tabOrder": 14001
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -171,23 +171,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4ef07d33f341cdfda0fe",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "P&L Measures"
-              }
-            },
-            "Property": "Gross Margin %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

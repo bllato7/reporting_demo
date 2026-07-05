@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 372.82502837597968,
-        "y": 275.60510470855911
+        "x": 472.12660432502918,
+        "y": 442.5306082330124
       },
       "nodes": [
         {
           "location": {
-            "x": 1497.727931400188,
-            "y": 760.33069629812167
+            "x": 1647.1172450075107,
+            "y": 805.42935700976625
           },
           "nodeIndex": "DimDate",
           "nodeLineageTag": "36a758d3-661f-4e11-81b6-2ce1186dc551",
@@ -244,8 +244,8 @@
         },
         {
           "location": {
-            "x": 3184.727931400188,
-            "y": 620.33069629812167
+            "x": 2808.4359810874039,
+            "y": 1061.4519713838954
           },
           "nodeIndex": "FactExchangeRate",
           "nodeLineageTag": "b4691791-e5d7-47ea-8d1f-10ca342f8f76",
@@ -309,10 +309,11 @@
         },
         {
           "location": {
-            "x": 3365.595275245942,
-            "y": 632.33069629812167
+            "x": 3113.3246418901804,
+            "y": 1062.177306205984
           },
           "nodeIndex": "Currency View",
+          "nodeLineageTag": "691556fb-f2cf-4ef1-b506-96bd4c17b787",
           "size": {
             "height": 200,
             "width": 234
@@ -356,10 +357,36 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3365.595275245942,
+            "y": 644.33069629812167
+          },
+          "nodeIndex": "DimScenario",
+          "nodeLineageTag": "99f0b6e1-cb59-44e6-994c-779c28e382ed",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1447.4928618538088,
+            "y": 1129.8252972734506
+          },
+          "nodeIndex": "DimMonth",
+          "nodeLineageTag": "421325d5-3a7d-4fb9-9624-3353ce816c97",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 112.11693641406046,
+      "zoomValue": 70.955543900968948,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

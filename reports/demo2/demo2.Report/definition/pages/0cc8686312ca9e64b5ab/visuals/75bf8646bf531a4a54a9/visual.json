@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "75bf8646bf531a4a54a9",
   "position": {
-    "x": 1260,
-    "y": 185.71428571428572,
-    "z": 14002,
-    "height": 341.42857142857144,
-    "width": 644.28571428571433,
-    "tabOrder": 14002
+    "x": 1319.4088669950738,
+    "y": 186.20689655172413,
+    "z": 11000,
+    "height": 329.85221674876846,
+    "width": 585.22167487684726,
+    "tabOrder": 11000
   },
   "visual": {
-    "visualType": "lineStackedColumnComboChart",
+    "visualType": "lineClusteredColumnComboChart",
     "query": {
       "queryState": {
         "Category": {
@@ -47,6 +47,20 @@
               },
               "queryRef": "P&L Measures.Net Revenue",
               "nativeQueryRef": "Net Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P&L Measures"
+                    }
+                  },
+                  "Property": "COGS"
+                }
+              },
+              "queryRef": "P&L Measures.COGS",
+              "nativeQueryRef": "COGS"
             }
           ]
         },
@@ -87,6 +101,60 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "zoom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "seriesLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

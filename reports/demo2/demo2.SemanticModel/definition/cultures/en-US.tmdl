@@ -13619,6 +13619,9 @@ cultureInfo en-US
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "scenario key": {
@@ -14978,6 +14981,9 @@ cultureInfo en-US
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "plant key": {
@@ -15380,6 +15386,9 @@ cultureInfo en-US
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "cost center key": {
@@ -15773,6 +15782,9 @@ cultureInfo en-US
 			        }
 			      },
 			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
 			      "Terms": [
 			        {
 			          "scenario key": {
@@ -24425,16 +24437,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.748
 			          }
-			        },
-			        {
-			          "MoM Variance %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -24615,9 +24617,1617 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "PL_measure.PL_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L title": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l designation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "p&l name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "p&l award": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "p&l call": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "p&l heading": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "p&l label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_3M_average": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L 3M Average"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L 3M average": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l 3m mode": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "p&l 3m norm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "p&l 3m mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "p&l 3m median": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_3M_StdDev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L 3M StdDev"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L 3M StdDev": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_upper_control_1_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Upper Control 1.5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L upper control 1.5": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_upper_control_2_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Upper Control 2.5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L upper control 2.5": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_lower_control_1_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Lower Control 1.5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L lower control 1.5": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_lower_control_2_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Lower Control 2.5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L lower control 2.5": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_variance_indicator": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Variance Indicator"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L variance indicator": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l variance pointer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l variance needle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance gage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance gauge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance dial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance meter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance display": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance marker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "p&l variance statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "p&l variance sign": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_variance_background_color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Variance Background Color"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L variance background color": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l variance background hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l variance background tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l variance background shade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l variance background dye": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l variance background paint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l variance background pigment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_variance_direction": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Variance Direction"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L variance direction": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l variance path": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l variance road": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l variance way": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance course": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance track": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance route": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance bearing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l variance tendency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "p&l variance trend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "p&l variance focus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_budget_amount_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Budget Amount Local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L budget amount local": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l account amount local": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l cost amount local": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l finance amount local": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_budget_display_amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Budget Display Amount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L budget display amount": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l account display amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l cost display amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l finance display amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l budget display quantity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget display volume": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget display expanse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget display extent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget display sum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l budget display total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l budget display aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_budget_attainment_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Budget Attainment %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L budget attainment %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l budget attainment percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "p&l budget attainment pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "p&l account attainment %": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l cost attainment %": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l finance attainment %": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_budget_icon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Budget Icon"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L budget icon": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l account icon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "p&l cost icon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "p&l finance icon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "p&l budget likeness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l budget representation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l budget portrait": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l budget emblem": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l budget logo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "p&l budget image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "p&l budget sign": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "PL_measure.PL_budget_icon_symbol": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "P&L Measures",
+			          "ConceptualProperty": "P&L Budget Icon Symbol"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P&L budget icon symbol": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "p&l account icon symbol": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l cost icon symbol": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l finance icon symbol": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "p&l budget icon representation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget icon icon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget icon pictogram": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "p&l budget icon sign": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l budget icon character": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l budget icon figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "p&l budget icon mark": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "dim_scenario": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimScenario"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dim scenario": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DimScenario": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "scenario": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "dim situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "dim setup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "dim development": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "dim consequence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "setup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "development": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "consequence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "dim state": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "dim set-up": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "dim_scenario.scenario_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimScenario",
+			          "ConceptualProperty": "ScenarioKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "scenario key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ScenarioKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "central": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "major": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "keynote": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "essential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "scenario solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "scenario explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "scenario basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        }
+			      ]
+			    },
+			    "dim_scenario.scenario_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimScenario",
+			          "ConceptualProperty": "ScenarioCode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "scenario code": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ScenarioCode": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "scenario id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        }
+			      ],
+			      "NameType": "Identifier"
+			    },
+			    "dim_scenario.scenario_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimScenario",
+			          "ConceptualProperty": "ScenarioName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "scenario name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "name": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ScenarioName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "scenario": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "scenario nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "scenario title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "scenario label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "scenario tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "setup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "development": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "consequence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "state": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "set-up": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "dim_scenario.translation_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimScenario",
+			          "ConceptualProperty": "TranslationKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "translation key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "TranslationKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "central": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "major": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "keynote": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "essential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "translation solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "translation explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "translation basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "fact_general_ledger_has_PL_measure_PL_MoM_variance_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_MoM_variance_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_MoM_variance_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_MoM_variance_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_MoM_variance_"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_MoM_variance_": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_MoM_variance_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_MoM_variance_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_MoM_variance_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_MoM_variance_"
+			        }
+			      ]
+			    },
 			    "currency_view_has_PL_measure_PL_MoM_variance_": {
 			      "Binding": {
 			        "ConceptualEntity": "Currency View"
@@ -29609,39 +31219,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "fact_general_ledger_has_scenario_key": {
-			      "Binding": {
-			        "ConceptualEntity": "FactGeneralLedger"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_general_ledger": {
-			          "Target": {
-			            "Entity": "fact_general_ledger"
-			          }
-			        },
-			        "fact_general_ledger.scenario_key": {
-			          "Target": {
-			            "Entity": "fact_general_ledger.scenario_key"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_general_ledger"
-			            },
-			            "Object": {
-			              "Role": "fact_general_ledger.scenario_key"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_general_ledgers_have_scenario_keys"
-			        }
-			      ]
-			    },
 			    "fact_general_ledger_has_product_key": {
 			      "Binding": {
 			        "ConceptualEntity": "FactGeneralLedger"
@@ -29708,39 +31285,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "fact_general_ledger_has_cost_center_key": {
-			      "Binding": {
-			        "ConceptualEntity": "FactGeneralLedger"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_general_ledger": {
-			          "Target": {
-			            "Entity": "fact_general_ledger"
-			          }
-			        },
-			        "fact_general_ledger.cost_center_key": {
-			          "Target": {
-			            "Entity": "fact_general_ledger.cost_center_key"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_general_ledger"
-			            },
-			            "Object": {
-			              "Role": "fact_general_ledger.cost_center_key"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_general_ledgers_have_cost_center_keys"
-			        }
-			      ]
-			    },
 			    "fact_general_ledger_has_local_account_key": {
 			      "Binding": {
 			        "ConceptualEntity": "FactGeneralLedger"
@@ -29771,39 +31315,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "fact_general_ledgers_have_local_account_keys"
-			        }
-			      ]
-			    },
-			    "fact_general_ledger_has_plant_key": {
-			      "Binding": {
-			        "ConceptualEntity": "FactGeneralLedger"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_general_ledger": {
-			          "Target": {
-			            "Entity": "fact_general_ledger"
-			          }
-			        },
-			        "fact_general_ledger.plant_key": {
-			          "Target": {
-			            "Entity": "fact_general_ledger.plant_key"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_general_ledger"
-			            },
-			            "Object": {
-			              "Role": "fact_general_ledger.plant_key"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_general_ledgers_have_plant_keys"
 			        }
 			      ]
 			    },
@@ -30068,39 +31579,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "fact_finance_budgets_have_local_currency_keys"
-			        }
-			      ]
-			    },
-			    "fact_finance_budget_has_scenario_key": {
-			      "Binding": {
-			        "ConceptualEntity": "FactFinanceBudget"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_finance_budget": {
-			          "Target": {
-			            "Entity": "fact_finance_budget"
-			          }
-			        },
-			        "fact_finance_budget.scenario_key": {
-			          "Target": {
-			            "Entity": "fact_finance_budget.scenario_key"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_finance_budget"
-			            },
-			            "Object": {
-			              "Role": "fact_finance_budget.scenario_key"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_finance_budgets_have_scenario_keys"
 			        }
 			      ]
 			    },
@@ -33671,69 +35149,95 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "dim_account_group_has_PL_measure_PL_MoM_variance_": {
+			    "dim_scenario_is_named_scenario_name": {
 			      "Binding": {
-			        "ConceptualEntity": "DimAccountGroup"
+			        "ConceptualEntity": "DimScenario"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "dim_account_group": {
+			        "dim_scenario": {
 			          "Target": {
-			            "Entity": "dim_account_group"
+			            "Entity": "dim_scenario"
 			          }
 			        },
-			        "PL_measure.PL_MoM_variance_": {
+			        "dim_scenario.scenario_name": {
 			          "Target": {
-			            "Entity": "PL_measure.PL_MoM_variance_"
+			            "Entity": "dim_scenario.scenario_name"
 			          }
 			        }
 			      },
 			      "Phrasings": [
 			        {
-			          "Attribute": {
+			          "Name": {
 			            "Subject": {
-			              "Role": "dim_account_group"
+			              "Role": "dim_scenario"
 			            },
-			            "Object": {
-			              "Role": "PL_measure.PL_MoM_variance_"
+			            "Name": {
+			              "Role": "dim_scenario.scenario_name"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_account_groups_have_PL_MoM_variance_"
+			          "ID": "scenario_names_are_names_IDs_of_dim_scenarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario.scenario_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_scenario_names"
 			        }
 			      ]
 			    },
-			    "fact_general_ledger_has_PL_measure_PL_MoM_variance_": {
+			    "dim_scenario_is_named_scenario_code": {
 			      "Binding": {
-			        "ConceptualEntity": "FactGeneralLedger"
+			        "ConceptualEntity": "DimScenario"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "fact_general_ledger": {
+			        "dim_scenario": {
 			          "Target": {
-			            "Entity": "fact_general_ledger"
+			            "Entity": "dim_scenario"
 			          }
 			        },
-			        "PL_measure.PL_MoM_variance_": {
+			        "dim_scenario.scenario_code": {
 			          "Target": {
-			            "Entity": "PL_measure.PL_MoM_variance_"
+			            "Entity": "dim_scenario.scenario_code"
 			          }
 			        }
 			      },
 			      "Phrasings": [
 			        {
-			          "Attribute": {
+			          "Name": {
 			            "Subject": {
-			              "Role": "fact_general_ledger"
+			              "Role": "dim_scenario"
 			            },
-			            "Object": {
-			              "Role": "PL_measure.PL_MoM_variance_"
+			            "Name": {
+			              "Role": "dim_scenario.scenario_code"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fact_general_ledgers_have_PL_MoM_variance_"
+			          "ID": "scenario_codes_are_names_IDs_of_dim_scenarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario.scenario_code"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_scenario_codes"
 			        }
 			      ]
 			    },
@@ -34034,6 +35538,1755 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
+			    "PL_measure_has_PL_title": {
+			      "Binding": {
+			        "ConceptualEntity": "P&L Measures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "PL_measure": {
+			          "Target": {
+			            "Entity": "PL_measure"
+			          }
+			        },
+			        "PL_measure.PL_title": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_title"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "PL_measure"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_title"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "PL_measures_have_PL_title"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_3M_average": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_3M_average": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_average"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_average"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_3M_average"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_3M_average": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_3M_average": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_average"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_average"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_3M_average"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_3M_average": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_3M_average": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_average"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_average"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_3M_average"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_3M_average": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_3M_average": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_average"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_average"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_3M_average"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_3M_StdDev": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_3M_StdDev": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_StdDev"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_StdDev"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_3M_StdDev"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_3M_StdDev": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_3M_StdDev": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_StdDev"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_StdDev"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_3M_StdDev"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_3M_StdDev": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_3M_StdDev": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_StdDev"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_StdDev"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_3M_StdDev"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_3M_StdDev": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_3M_StdDev": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_3M_StdDev"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_3M_StdDev"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_3M_StdDev"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_upper_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_upper_control_1_5"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_upper_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_upper_control_1_5"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_upper_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_upper_control_1_5"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_upper_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_upper_control_1_5"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_upper_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_upper_control_2_5"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_upper_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_upper_control_2_5"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_upper_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_upper_control_2_5"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_upper_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_upper_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_upper_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_upper_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_upper_control_2_5"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_lower_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_lower_control_1_5"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_lower_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_lower_control_1_5"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_lower_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_lower_control_1_5"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_lower_control_1_5": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_1_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_1_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_1_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_lower_control_1_5"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_lower_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_lower_control_2_5"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_lower_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_lower_control_2_5"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_lower_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_lower_control_2_5"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_lower_control_2_5": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_lower_control_2_5": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_lower_control_2_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_lower_control_2_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_lower_control_2_5"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_variance_indicator": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_variance_indicator": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_indicator"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_indicator"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_variance_indicator"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_variance_indicator": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_variance_indicator": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_indicator"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_indicator"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_variance_indicator"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_variance_indicator": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_variance_indicator": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_indicator"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_indicator"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_variance_indicator"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_variance_indicator": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_variance_indicator": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_indicator"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_indicator"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_variance_indicator"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_variance_background_color": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_variance_background_color": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_background_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_background_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_variance_background_color"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_variance_background_color": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_variance_background_color": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_background_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_background_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_variance_background_color"
+			        }
+			      ]
+			    },
+			    "dim_date_has_PL_measure_PL_variance_background_color": {
+			      "Binding": {
+			        "ConceptualEntity": "DimDate"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "PL_measure.PL_variance_background_color": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_background_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_background_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_PL_variance_background_color"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_variance_background_color": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_variance_background_color": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_background_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_background_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_variance_background_color"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_variance_direction": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_variance_direction": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_direction"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_direction"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_variance_direction"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_variance_direction": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_variance_direction": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_direction"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_direction"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_variance_direction"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_variance_direction": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_variance_direction": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_variance_direction"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_variance_direction"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_variance_direction"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_PL_measure_PL_budget_amount_local": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "PL_measure.PL_budget_amount_local": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_amount_local"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_amount_local"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_PL_budget_amount_local"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_budget_display_amount": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_budget_display_amount": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_display_amount"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_display_amount"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_budget_display_amount"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_PL_measure_PL_budget_display_amount": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "PL_measure.PL_budget_display_amount": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_display_amount"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_display_amount"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_PL_budget_display_amount"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_budget_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_budget_attainment_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_budget_attainment_"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_budget_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_budget_attainment_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_budget_attainment_"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_PL_measure_PL_budget_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "PL_measure.PL_budget_attainment_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_PL_budget_attainment_"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_budget_attainment_": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_budget_attainment_": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_attainment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_attainment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_budget_attainment_"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_budget_icon": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_budget_icon"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_budget_icon": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_budget_icon"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_PL_measure_PL_budget_icon": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_PL_budget_icon"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_budget_icon": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_budget_icon"
+			        }
+			      ]
+			    },
+			    "currency_view_has_PL_measure_PL_budget_icon_symbol": {
+			      "Binding": {
+			        "ConceptualEntity": "Currency View"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "currency_view": {
+			          "Target": {
+			            "Entity": "currency_view"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon_symbol": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon_symbol"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "currency_view"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon_symbol"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "currency_views_have_PL_budget_icon_symbol"
+			        }
+			      ]
+			    },
+			    "dim_account_group_has_PL_measure_PL_budget_icon_symbol": {
+			      "Binding": {
+			        "ConceptualEntity": "DimAccountGroup"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_account_group": {
+			          "Target": {
+			            "Entity": "dim_account_group"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon_symbol": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon_symbol"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_account_group"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon_symbol"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_account_groups_have_PL_budget_icon_symbol"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_PL_measure_PL_budget_icon_symbol": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon_symbol": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon_symbol"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon_symbol"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_PL_budget_icon_symbol"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_PL_measure_PL_budget_icon_symbol": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "PL_measure.PL_budget_icon_symbol": {
+			          "Target": {
+			            "Entity": "PL_measure.PL_budget_icon_symbol"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "PL_measure.PL_budget_icon_symbol"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_PL_budget_icon_symbol"
+			        }
+			      ]
+			    },
+			    "dim_scenario_has_scenario_key": {
+			      "Binding": {
+			        "ConceptualEntity": "DimScenario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_scenario": {
+			          "Target": {
+			            "Entity": "dim_scenario"
+			          }
+			        },
+			        "dim_scenario.scenario_key": {
+			          "Target": {
+			            "Entity": "dim_scenario.scenario_key"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario.scenario_key"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_scenario_keys"
+			        }
+			      ]
+			    },
+			    "dim_scenario_has_translation_key": {
+			      "Binding": {
+			        "ConceptualEntity": "DimScenario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_scenario": {
+			          "Target": {
+			            "Entity": "dim_scenario"
+			          }
+			        },
+			        "dim_scenario.translation_key": {
+			          "Target": {
+			            "Entity": "dim_scenario.translation_key"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario.translation_key"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_translation_keys"
+			        }
+			      ]
+			    },
 			    "dim_account_local_has_dim_account_group": {
 			      "Binding": {
 			        "ConceptualEntity": "DimAccountLocal"
@@ -34123,6 +37376,52 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "languages_have_dim_account_locals"
+			        }
+			      ]
+			    },
+			    "fact_finance_budget_has_dim_scenario": {
+			      "Binding": {
+			        "ConceptualEntity": "FactFinanceBudget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_finance_budget": {
+			          "Target": {
+			            "Entity": "fact_finance_budget"
+			          }
+			        },
+			        "dim_scenario": {
+			          "Target": {
+			            "Entity": "dim_scenario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_finance_budget"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_finance_budgets_have_dim_scenarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "fact_finance_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_fact_finance_budgets"
 			        }
 			      ]
 			    },
@@ -34261,6 +37560,144 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "dim_companies_have_fact_general_ledgers"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_dim_cost_center": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "dim_cost_center": {
+			          "Target": {
+			            "Entity": "dim_cost_center"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "dim_cost_center"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_dim_cost_centers"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cost_center"
+			            },
+			            "Object": {
+			              "Role": "fact_general_ledger"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_cost_centers_have_fact_general_ledgers"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_dim_plant": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "dim_plant": {
+			          "Target": {
+			            "Entity": "dim_plant"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "dim_plant"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_dim_plants"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_plant"
+			            },
+			            "Object": {
+			              "Role": "fact_general_ledger"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_plants_have_fact_general_ledgers"
+			        }
+			      ]
+			    },
+			    "fact_general_ledger_has_dim_scenario": {
+			      "Binding": {
+			        "ConceptualEntity": "FactGeneralLedger"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_general_ledger": {
+			          "Target": {
+			            "Entity": "fact_general_ledger"
+			          }
+			        },
+			        "dim_scenario": {
+			          "Target": {
+			            "Entity": "dim_scenario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_general_ledger"
+			            },
+			            "Object": {
+			              "Role": "dim_scenario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_general_ledgers_have_dim_scenarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_scenario"
+			            },
+			            "Object": {
+			              "Role": "fact_general_ledger"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_scenarios_have_fact_general_ledgers"
 			        }
 			      ]
 			    },

@@ -32,3 +32,23 @@ relationship 144af84d-dd10-0895-aaaa-ef8ca07d9035
 	fromColumn: FactGeneralLedger.PlantKey
 	toColumn: DimPlant.PlantKey
 
+relationship AutoDetected_3b5f5a79-fc5b-4449-b4f8-70c1de225740
+	fromColumn: FactFinanceBudget.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
+relationship AutoDetected_dd2cf515-0b0d-4574-b310-f5accbc70cde
+	fromColumn: FactGeneralLedger.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
+relationship 7f0131f0-58b1-9bfa-5349-f1662feb6fef
+	fromColumn: FactFinanceBudget.GroupAccountKey
+	toColumn: DimAccountGroup.GroupAccountKey
+
+relationship 2b83a74d-c40f-dab9-0f9b-e9d424db56f1
+	fromColumn: DimDate.MonthStartDateKey
+	toColumn: DimMonth.MonthStartDateKey
+
+relationship 192e5fad-b763-ffe3-59bb-b075f2d8809c
+	fromColumn: FactFinanceBudget.MonthStartDateKey
+	toColumn: DimMonth.MonthStartDateKey
+
