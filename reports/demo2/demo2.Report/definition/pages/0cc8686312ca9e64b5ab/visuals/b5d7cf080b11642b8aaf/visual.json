@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "DimPlant.PlantName",
-              "nativeQueryRef": "PlantName",
-              "active": true
+              "nativeQueryRef": "Plant Name",
+              "active": true,
+              "displayName": "Plant Name"
             }
           ]
         }

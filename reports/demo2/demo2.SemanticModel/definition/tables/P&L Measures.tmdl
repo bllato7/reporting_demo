@@ -245,7 +245,7 @@ table 'P&L Measures'
 			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
 			        ),
 			        [MonthEnd] < CurrentMonthEnd
-			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -4 )
 			    )
 			RETURN
 			AVERAGEX (
@@ -275,7 +275,7 @@ table 'P&L Measures'
 			            "MonthEnd", CALCULATE ( MAX ( DimDate[Date] ) )
 			        ),
 			        [MonthEnd] < CurrentMonthEnd
-			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -3 )
+			            && [MonthEnd] >= EOMONTH ( CurrentMonthEnd, -4 )
 			    )
 			RETURN
 			STDEVX.S (
@@ -397,9 +397,16 @@ table 'P&L Measures'
 
 	measure 'P&L Budget Amount Local' =
 			
+			VAR MonthKeys =
+			    VALUES ( DimDate[MonthStartDateKey] )
+			VAR CompanyKeys =
+			    VALUES ( DimCompany[CompanyKey] )
+			RETURN
 			CALCULATE (
 			    SUM ( FactFinanceBudget[BudgetAmountLocal] ),
-			    FactFinanceBudget[ScenarioName] = "Budget"
+			    FactFinanceBudget[ScenarioName] = "Budget",
+			    TREATAS ( MonthKeys, FactFinanceBudget[MonthStartDateKey] ),
+			    TREATAS ( CompanyKeys, FactFinanceBudget[CompanyKey] )
 			)
 		lineageTag: b2f5b4bc-847c-4bd1-bb8c-169ffca966ac
 
@@ -407,16 +414,18 @@ table 'P&L Measures'
 
 	measure 'P&L Budget Display Amount' =
 			
-			VAR Amount =
-			    [P&L Budget Amount Local]
-			VAR AccountType =
-			    SELECTEDVALUE ( DimAccountGroup[AccountType] )
+			VAR RevenuePart =
+			    CALCULATE (
+			        - [P&L Budget Amount Local],
+			        KEEPFILTERS ( DimAccountGroup[AccountType] = "REVENUE" )
+			    )
+			VAR ExpensePart =
+			    CALCULATE (
+			        [P&L Budget Amount Local],
+			        KEEPFILTERS ( DimAccountGroup[AccountType] = "EXPENSE" )
+			    )
 			RETURN
-			SWITCH (
-			    TRUE (),
-			    AccountType = "REVENUE", - Amount,
-			    Amount
-			)
+			RevenuePart + ExpensePart
 		lineageTag: 5178bd54-69ff-493b-9200-281ace185eb1
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -461,6 +470,20 @@ table 'P&L Measures'
 			    "●"
 			)
 		lineageTag: 08065563-bc7a-46f1-b862-f4bc75ddf15c
+
+	measure 'P&L Budget Icon Color' =
+			
+			VAR Attainment =
+			    [P&L Budget Attainment %]
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Attainment ), BLANK (),
+			    Attainment >= 0.90, "#D73027",
+			    Attainment >= 0.70, "#FDAE61",
+			    "#FFFFFF"
+			)
+		lineageTag: 9b560446-5ea5-4dc1-85eb-f7e5b280e477
 
 	column Value
 		formatString: 0
