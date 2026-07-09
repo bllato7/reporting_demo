@@ -58,7 +58,7 @@ table FactSalesInvoice
 		dataType: int64
 		formatString: 0
 		lineageTag: ad1653ea-075a-4405-95ec-a1ae71d8604f
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -76,7 +76,7 @@ table FactSalesInvoice
 		dataType: int64
 		formatString: 0
 		lineageTag: e1db3fcc-f8dc-4c02-8ee8-5602b62f64a3
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: SalesChannelKey
 
 		annotation SummarizationSetBy = Automatic
@@ -85,7 +85,7 @@ table FactSalesInvoice
 		dataType: int64
 		formatString: 0
 		lineageTag: ef10c58c-5f0e-4c4b-9b01-a891430ddc61
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: CurrencyKey
 
 		annotation SummarizationSetBy = Automatic

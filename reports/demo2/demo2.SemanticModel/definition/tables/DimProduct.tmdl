@@ -38,7 +38,7 @@ table DimProduct
 	column StandardCost
 		dataType: double
 		lineageTag: f0711fad-1932-46f5-be60-2f31e598858a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: StandardCost
 
 		annotation SummarizationSetBy = Automatic
@@ -48,7 +48,7 @@ table DimProduct
 	column ListPrice
 		dataType: double
 		lineageTag: 9a283445-75b0-4695-94e1-4af8a2ee8ac9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ListPrice
 
 		annotation SummarizationSetBy = Automatic

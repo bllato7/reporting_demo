@@ -52,3 +52,15 @@ relationship 192e5fad-b763-ffe3-59bb-b075f2d8809c
 	fromColumn: FactFinanceBudget.MonthStartDateKey
 	toColumn: DimMonth.MonthStartDateKey
 
+relationship aee21025-b3a2-96ec-6bfd-afa3456a70e7
+	fromColumn: FactSalesInvoice.CompanyKey
+	toColumn: DimCompany.CompanyKey
+
+relationship 32d04867-f7d3-70ff-2029-cef43fda302b
+	fromColumn: FactSalesInvoice.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship 6a05b960-f9ce-3cef-bf3f-249dd339d237
+	fromColumn: FactSalesInvoice.ProductKey
+	toColumn: DimProduct.ProductKey
+

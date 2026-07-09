@@ -5,7 +5,7 @@ table DimCustomer
 		dataType: int64
 		formatString: 0
 		lineageTag: 98160278-8d66-47f4-b6c7-306ce03e097c
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -56,7 +56,7 @@ table DimCustomer
 		dataType: int64
 		formatString: 0
 		lineageTag: 9ef4f014-5785-4114-b70c-62f71f383e4b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: CreditDays
 
 		annotation SummarizationSetBy = Automatic

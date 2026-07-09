@@ -30,7 +30,7 @@ table DimCompany
 		dataType: int64
 		formatString: 0
 		lineageTag: 8c5d97b8-af98-4321-af3c-0281090d8063
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: CountryKey
 
 		annotation SummarizationSetBy = Automatic
@@ -39,7 +39,7 @@ table DimCompany
 		dataType: int64
 		formatString: 0
 		lineageTag: e11445b9-7591-4d2e-b0fa-251c8215d725
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: LocalCurrencyKey
 
 		annotation SummarizationSetBy = Automatic

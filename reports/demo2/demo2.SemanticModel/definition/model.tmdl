@@ -43,6 +43,7 @@ ref table Language
 ref table 'P&L Measures'
 ref table DimScenario
 ref table DimMonth
+ref table 'Sales Measures'
 
 ref cultureInfo en-US
 

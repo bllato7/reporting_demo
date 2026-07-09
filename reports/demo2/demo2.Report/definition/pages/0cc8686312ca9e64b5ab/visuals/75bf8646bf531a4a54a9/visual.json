@@ -61,6 +61,20 @@
               },
               "queryRef": "P&L Measures.COGS",
               "nativeQueryRef": "COGS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P&L Measures"
+                    }
+                  },
+                  "Property": "Net Profit"
+                }
+              },
+              "queryRef": "P&L Measures.Net Profit",
+              "nativeQueryRef": "Net Profit"
             }
           ]
         },

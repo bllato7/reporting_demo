@@ -1,0 +1,25 @@
+table 'Sales Measures'
+	lineageTag: 05f918bd-0e35-4822-af0e-3703231d26cc
+
+	measure 'Sales Net Amount' =
+			
+			SUM ( FactSalesInvoice[NetSalesAmountGroup] )
+		lineageTag: 7a17c8f0-5b65-4dfd-a5a3-f6e60befc3c7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 04b3d171-97fc-4a57-a686-cc89fbea565a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Measures' = calculated
+		mode: import
+		source = {BLANK()}
+
+	annotation PBI_Id = faffd7454dc64ec597a32e9f3b86f635
+
